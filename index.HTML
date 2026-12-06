@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#3182ce">
+<title>中文 Thực Chiến – Phan Công Thắng</title>
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--text:#1a202c;--sub:#718096;--primary:#3182ce;--primary-dark:#2c5282;--accent:#38a169;--danger:#e53e3e;--border:#e2e8f0;--shadow:rgba(0,0,0,.08);--gold:#d69e2e;--purple:#805ad5}
+[data-theme="dark"]{--bg:#1a202c;--card:#2d3748;--text:#f7fafc;--sub:#a0aec0;--primary:#63b3ed;--primary-dark:#4299e1;--accent:#68d391;--danger:#fc8181;--border:#4a5568;--shadow:rgba(0,0,0,.3);--gold:#f6e05e;--purple:#b794f4}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:background .3s,color .3s;line-height:1.6}
+header{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px var(--shadow);position:sticky;top:0;z-index:100}
+header h1{font-size:1.15rem;font-weight:700}
+header .subtitle{font-size:.72rem;opacity:.9}
+.header-btns{display:flex;gap:8px}
+.icon-btn{background:rgba(255,255,255,.15);border:none;color:#fff;width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:background .2s}
+.icon-btn:hover{background:rgba(255,255,255,.3)}
+nav{display:flex;background:var(--card);border-bottom:1px solid var(--border);overflow-x:auto;position:sticky;top:66px;z-index:99;scrollbar-width:thin}
+nav button{flex:1;min-width:82px;padding:11px 6px;border:none;background:none;color:var(--sub);font-size:.8rem;font-weight:600;cursor:pointer;border-bottom:3px solid transparent;transition:all .2s;white-space:nowrap}
+nav button.active{color:var(--primary);border-bottom-color:var(--primary)}
+nav button:hover{color:var(--primary)}
+main{padding:18px;max-width:920px;margin:0 auto}
+.view{display:none}.view.active{display:block;animation:fadeIn .3s}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border-radius:16px;padding:18px;box-shadow:0 2px 8px var(--shadow);margin-bottom:16px}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:16px}
+.stat{background:var(--card);border-radius:14px;padding:14px;text-align:center;box-shadow:0 2px 8px var(--shadow);border-left:4px solid var(--primary)}
+.stat .num{font-size:1.7rem;font-weight:800;color:var(--primary)}
+.stat .lbl{font-size:.75rem;color:var(--sub)}
+select,.btn,.input{padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:.92rem;font-family:inherit}
+select,.input{width:100%;margin-bottom:10px}
+.btn{background:var(--primary);color:#fff;border:none;font-weight:600;cursor:pointer;transition:transform .15s,box-shadow .15s;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px var(--shadow)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn.secondary{background:var(--card);color:var(--primary);border:1px solid var(--primary)}
+.btn.accent{background:var(--accent)}.btn.danger{background:var(--danger)}
+.btn.gold{background:var(--gold);color:#1a202c}.btn.purple{background:var(--purple)}
+.btn.small{padding:6px 10px;font-size:.8rem}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.fc-container{perspective:1000px;margin:16px 0}
+.flashcard{width:100%;min-height:270px;position:relative;cursor:pointer;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.4,.2,.2,1)}
+.flashcard.flipped{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px;text-align:center;box-shadow:0 8px 24px var(--shadow)}
+.fc-front{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff}
+.fc-back{background:linear-gradient(135deg,#f093fb,#f5576c);color:#fff;transform:rotateY(180deg)}
+.fc-hanzi{font-size:2.6rem;font-weight:700;margin-bottom:10px;line-height:1.3;word-break:break-word}
+.fc-pinyin{font-size:1.2rem;opacity:.95;margin-bottom:10px;font-style:italic}
+.fc-nghia{font-size:1.3rem;font-weight:600;margin-bottom:6px}
+.fc-vi-du{font-size:.9rem;opacity:.9;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.3)}
+.fc-hint{font-size:.72rem;opacity:.8;margin-top:14px}
+.fc-controls{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.fc-controls .btn{flex:1;min-width:110px}
+.speak-btn{background:rgba(255,255,255,.25);border:none;color:#fff;width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:1.2rem;display:flex;align-items:center;justify-content:center;transition:background .2s;margin-top:6px}
+.speak-btn:hover{background:rgba(255,255,255,.4)}
+.quiz-question{font-size:1.4rem;font-weight:700;text-align:center;margin:16px 0}
+.quiz-pinyin{font-size:1rem;color:var(--sub);text-align:center;margin-bottom:16px;font-style:italic}
+.quiz-options{display:grid;gap:9px}
+.quiz-option{padding:13px 16px;border-radius:12px;border:2px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-size:.98rem;text-align:left;transition:all .2s;font-family:inherit}
+.quiz-option:hover{border-color:var(--primary);transform:translateX(4px)}
+.quiz-option.correct{background:var(--accent);color:#fff;border-color:var(--accent)}
+.quiz-option.wrong{background:var(--danger);color:#fff;border-color:var(--danger)}
+.quiz-option:disabled{cursor:default;transform:none}
+.quiz-result{text-align:center;font-size:1.1rem;font-weight:700;margin:14px 0;min-height:28px}
+.quiz-result.ok{color:var(--accent)}.quiz-result.fail{color:var(--danger)}
+.progress-bar{height:10px;background:var(--border);border-radius:5px;overflow:hidden;margin:6px 0}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:5px;transition:width .4s}
+.chapter-progress{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.chapter-progress .name{flex:1;font-size:.85rem;font-weight:600}
+.chapter-progress .bar-wrap{flex:2}
+.chapter-progress .pct{font-size:.82rem;font-weight:700;color:var(--primary);min-width:38px;text-align:right}
+.empty{text-align:center;padding:36px 16px;color:var(--sub)}
+.empty .big{font-size:2.8rem;margin-bottom:10px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--text);color:var(--bg);padding:11px 22px;border-radius:12px;font-size:.88rem;font-weight:600;box-shadow:0 8px 24px var(--shadow);transition:transform .3s;z-index:999;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.chat-box{max-height:400px;overflow-y:auto;background:var(--bg);border-radius:12px;padding:12px;margin-bottom:12px;display:flex;flex-direction:column;gap:8px}
+.chat-msg{padding:10px 14px;border-radius:14px;max-width:80%;font-size:.92rem;line-height:1.4}
+.chat-msg.bot{background:var(--card);align-self:flex-start;border-bottom-left-radius:4px}
+.chat-msg.user{background:var(--primary);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chat-msg .cn{font-size:1.05rem;font-weight:600;margin-bottom:4px}
+.chat-msg .py{font-size:.82rem;opacity:.8;font-style:italic;margin-bottom:2px}
+.chat-msg .vi{font-size:.85rem;opacity:.9}
+.chat-input-row{display:flex;gap:8px}
+.chat-input-row .input{margin:0;flex:1}
+.search-box{position:relative;margin-bottom:12px}
+.search-box .input{padding-left:38px}
+.search-box::before{content:'🔍';position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:.95rem}
+.result-item{padding:12px;border-radius:10px;border:1px solid var(--border);margin-bottom:8px;background:var(--card)}
+.result-item .cn{font-size:1.1rem;font-weight:700}
+.result-item .py{font-size:.88rem;color:var(--primary);font-style:italic;margin:3px 0}
+.result-item .vi{font-size:.9rem;color:var(--sub)}
+.result-item .meta{font-size:.72rem;color:var(--sub);margin-top:4px}
+.writing-word{font-size:3rem;text-align:center;margin:16px 0;font-weight:700}
+.writing-pinyin{font-size:1.1rem;text-align:center;color:var(--sub);font-style:italic;margin-bottom:8px}
+.writing-input{font-size:1.6rem;text-align:center;padding:14px;border-radius:12px;border:2px solid var(--border);width:100%;font-family:inherit;background:var(--card);color:var(--text)}
+.writing-input.correct{border-color:var(--accent);background:rgba(56,161,105,.1)}
+.writing-input.wrong{border-color:var(--danger);background:rgba(229,62,62,.1)}
+.roleplay-scenario{font-size:.92rem;background:rgba(49,130,206,.1);padding:12px;border-radius:10px;margin-bottom:12px;border-left:4px solid var(--primary)}
+.roleplay-scenario b{color:var(--primary)}
+.week-chart{display:flex;align-items:flex-end;gap:6px;height:120px;margin:14px 0;padding:0 4px}
+.week-bar{flex:1;background:linear-gradient(180deg,var(--primary),var(--accent));border-radius:6px 6px 0 0;position:relative;min-height:4px;transition:height .5s}
+.week-bar .lbl{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:.7rem;color:var(--sub)}
+.week-bar .val{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:.7rem;font-weight:700;color:var(--primary)}
+.backup-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+input[type=file]{display:none}
+/* GIÁO TRÌNH */
+.giao-trinh-container{display:grid;grid-template-columns:260px 1fr;gap:16px}
+.gt-sidebar{position:sticky;top:130px;height:calc(100vh - 150px);overflow-y:auto;background:var(--card);border-radius:14px;padding:12px;box-shadow:0 2px 8px var(--shadow)}
+.gt-sidebar h3{font-size:.95rem;margin-bottom:10px;color:var(--primary)}
+.gt-chapter-group{margin-bottom:8px}
+.gt-chapter-title{font-size:.85rem;font-weight:700;padding:8px 10px;background:rgba(49,130,206,.1);border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.gt-chapter-title:hover{background:rgba(49,130,206,.2)}
+.gt-bai-list{display:none;margin-top:4px;padding-left:6px}
+.gt-bai-list.open{display:block}
+.gt-bai-item{font-size:.8rem;padding:6px 10px;border-radius:6px;cursor:pointer;color:var(--sub);border-left:3px solid transparent}
+.gt-bai-item:hover{background:rgba(49,130,206,.08);color:var(--primary)}
+.gt-bai-item.active{background:rgba(49,130,206,.15);color:var(--primary);border-left-color:var(--primary);font-weight:600}
+.gt-content{background:var(--card);border-radius:14px;padding:20px;box-shadow:0 2px 8px var(--shadow);min-height:400px}
+.gt-content h2{font-size:1.3rem;color:var(--primary);margin-bottom:6px}
+.gt-content h3{font-size:1.05rem;color:var(--primary-dark);margin:20px 0 10px;border-left:4px solid var(--primary);padding-left:10px}
+.gt-content h4{font-size:.95rem;margin:14px 0 8px;color:var(--text)}
+.gt-content p,.gt-content li{font-size:.9rem;line-height:1.65}
+.gt-content ul,.gt-content ol{padding-left:22px;margin:8px 0}
+.gt-muc-tieu{background:rgba(56,161,105,.1);border-left:4px solid var(--accent);padding:10px 14px;border-radius:8px;margin:10px 0;font-size:.9rem}
+.gt-content table{width:100%;border-collapse:collapse;margin:10px 0;font-size:.82rem}
+.gt-content th{background:var(--primary-dark);color:#fff;padding:7px 9px;text-align:left}
+.gt-content td{padding:6px 9px;border-bottom:1px solid var(--border);vertical-align:top}
+.gt-content tr:nth-child(even) td{background:rgba(0,0,0,.02)}
+[data-theme="dark"] .gt-content tr:nth-child(even) td{background:rgba(255,255,255,.03)}
+.gt-hanzi{font-family:'Microsoft YaHei','SimSun',sans-serif;font-size:1rem;font-weight:700;color:var(--text)}
+.gt-pinyin{color:var(--primary);font-style:italic}
+.gt-dialogue{background:rgba(49,130,206,.05);border-left:4px solid var(--primary);padding:10px 14px;border-radius:8px;margin:10px 0;font-size:.88rem}
+.gt-dialogue p{margin:4px 0}
+.gt-dialogue .speaker{font-weight:700;color:var(--primary-dark)}
+.gt-dialogue .py{color:var(--sub);font-style:italic;font-size:.82rem}
+.gt-dialogue .vi{color:var(--sub);font-size:.82rem}
+.gt-baitap{background:rgba(214,158,46,.1);border-left:4px solid var(--gold);padding:10px 14px;border-radius:8px;margin:10px 0;font-size:.88rem}
+.gt-baitap h4{margin-top:6px}
+.gt-test{background:rgba(229,62,62,.08);border-left:4px solid var(--danger);padding:12px 16px;border-radius:8px;margin:14px 0;font-size:.88rem}
+.gt-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.gt-toolbar .btn{padding:7px 12px;font-size:.82rem}
+.gt-speak-inline{background:none;border:none;cursor:pointer;font-size:.9rem;margin-left:4px;opacity:.6;transition:opacity .2s}
+.gt-speak-inline:hover{opacity:1}
+.gt-empty{text-align:center;padding:60px 20px;color:var(--sub)}
+.gt-empty .big{font-size:3rem;margin-bottom:12px}
+@media(max-width:768px){
+.giao-trinh-container{grid-template-columns:1fr}
+.gt-sidebar{position:static;height:auto;max-height:280px}
+.gt-content{padding:14px}
+.gt-content table{font-size:.75rem}
+}
+@media(max-width:600px){
+.fc-hanzi{font-size:1.9rem}.fc-nghia{font-size:1.1rem}
+.quiz-question{font-size:1.15rem}header h1{font-size:1rem}
+.chat-box{max-height:300px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div>
+<h1>中文 Thực Chiến</h1>
+<div class="subtitle">Phan Công Thắng · 6 tháng · 24 bài</div>
+</div>
+<div class="header-btns">
+<button class="icon-btn" id="themeBtn" title="Đổi giao diện">🌙</button>
+<button class="icon-btn" id="exportBtn" title="Xuất dữ liệu">💾</button>
+<button class="icon-btn" id="importBtn" title="Nhập dữ liệu">📂</button>
+<button class="icon-btn" id="resetBtn" title="Xóa tiến độ">🗑️</button>
+</div>
+</header>
+
+<nav>
+<button class="active" data-view="home">🏠 Nhà</button>
+<button data-view="giaotrinh">📖 Giáo trình</button>
+<button data-view="flashcard">🃏 Thẻ</button>
+<button data-view="quiz">📝 Quiz</button>
+<button data-view="listening">🎧 Nghe</button>
+<button data-view="writing">✍️ Viết</button>
+<button data-view="pinyin">🔤 Pinyin</button>
+<button data-view="roleplay">🎭 Đóng vai</button>
+<button data-view="search">🔍 Tìm</button>
+<button data-view="progress">📊 Tiến độ</button>
+</nav>
+
+<main>
+
+<div class="view active" id="view-home">
+<div class="stats-grid">
+<div class="stat"><div class="num" id="statTotal">0</div><div class="lbl">Tổng mục</div></div>
+<div class="stat"><div class="num" id="statLearned">0</div><div class="lbl">Đã thuộc</div></div>
+<div class="stat"><div class="num" id="statStreak">0</div><div class="lbl">Chuỗi ngày</div></div>
+<div class="stat"><div class="num" id="statQuiz">0</div><div class="lbl">Quiz đúng</div></div>
+</div>
+<div class="card">
+<h2 style="font-size:1.05rem;margin-bottom:10px">📚 Chọn chương</h2>
+<select id="chapterSelect"></select>
+<div class="btn-row">
+<button class="btn" onclick="goView('flashcard')">🃏 Thẻ</button>
+<button class="btn accent" onclick="goView('quiz')">📝 Quiz</button>
+<button class="btn gold" onclick="goView('listening')">🎧 Nghe</button>
+<button class="btn purple" onclick="goView('writing')">✍️ Viết</button>
+<button class="btn secondary" onclick="goView('pinyin')">🔤 Pinyin</button>
+<button class="btn danger" onclick="goView('roleplay')">🎭 Đóng vai</button>
+</div>
+</div>
+<div class="card">
+<h2 style="font-size:1.05rem;margin-bottom:8px">💡 Hướng dẫn</h2>
+<ul style="font-size:.88rem;color:var(--sub);padding-left:20px">
+<li><b>Giáo trình:</b> Đọc lý thuyết 24 bài, có nút chuyển sang luyện tập</li>
+<li><b>Thẻ:</b> Nhấn để lật, 🔊 để nghe, ✅ để đánh dấu thuộc</li>
+<li><b>Quiz:</b> Chọn nghĩa đúng, có phản hồi ngay</li>
+<li><b>Nghe:</b> Nghe câu → chọn nghĩa</li>
+<li><b>Viết:</b> Gõ lại chữ Hán đã học</li>
+<li><b>Pinyin:</b> Gõ lại pinyin (không dấu cũng được)</li>
+<li><b>Đóng vai:</b> Chatbot giả lập đối tác theo kịch bản</li>
+<li><b>Tìm:</b> Tra cứu nhanh toàn bộ từ vựng</li>
+<li><b>Tiến độ:</b> Xem % theo chương, backup dữ liệu</li>
+</ul>
+</div>
+</div>
+
+<div class="view" id="view-giaotrinh">
+<div class="giao-trinh-container">
+<div class="gt-sidebar">
+<h3>📚 Mục lục</h3>
+<div id="gtMenu"></div>
+</div>
+<div class="gt-content" id="gtContent">
+<div class="gt-empty">
+<div class="big">📖</div>
+<p>Chọn một bài ở mục lục bên trái để bắt đầu đọc.</p>
+<div class="gt-toolbar" style="justify-content:center;margin-top:16px;">
+<button class="btn" onclick="gtLoadBai(1,1)">▶ Bắt đầu Bài 1</button>
+<button class="btn secondary" onclick="gtExportWord()">📄 Tải Word</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="view" id="view-flashcard">
+<div class="card">
+<select id="fcChapter"></select>
+<div class="fc-container">
+<div class="flashcard" id="flashcard">
+<div class="fc-face fc-front">
+<div class="fc-hanzi" id="fcHanzi">中文</div>
+<div class="fc-pinyin" id="fcPinyin">zhōng wén</div>
+<button class="speak-btn" id="fcSpeakFront">🔊</button>
+<div class="fc-hint">Nhấn để xem nghĩa →</div>
+</div>
+<div class="fc-face fc-back">
+<div class="fc-nghia" id="fcNghia">Tiếng Trung</div>
+<div class="fc-vi-du" id="fcViDu"></div>
+<button class="speak-btn" id="fcSpeakBack">🔊</button>
+<div class="fc-hint">← Nhấn để quay lại</div>
+</div>
+</div>
+</div>
+<div class="fc-controls">
+<button class="btn secondary" id="fcPrev">← Trước</button>
+<button class="btn accent" id="fcLearned">✅ Đã thuộc</button>
+<button class="btn" id="fcNext">Tiếp →</button>
+</div>
+<div style="text-align:center;margin-top:10px;font-size:.85rem;color:var(--sub)" id="fcCounter">0 / 0</div>
+</div>
+</div>
+
+<div class="view" id="view-quiz">
+<div class="card">
+<select id="quizChapter"></select>
+<div class="quiz-question" id="quizQuestion">Nhấn "Bắt đầu"</div>
+<div class="quiz-pinyin" id="quizPinyin"></div>
+<div class="quiz-options" id="quizOptions"></div>
+<div class="quiz-result" id="quizResult"></div>
+<div class="btn-row" style="margin-top:14px">
+<button class="btn" id="quizStart">▶ Bắt đầu</button>
+<button class="btn secondary" id="quizSpeak">🔊 Nghe</button>
+<button class="btn accent" id="quizNext" style="display:none">Câu tiếp →</button>
+</div>
+<div style="text-align:center;margin-top:10px;font-size:.85rem;color:var(--sub)" id="quizScore"></div>
+</div>
+</div>
+
+<div class="view" id="view-listening">
+<div class="card">
+<select id="listenChapter"></select>
+<p style="font-size:.88rem;color:var(--sub);margin-bottom:10px">Nhấn 🔊 nghe câu, rồi chọn nghĩa đúng.</p>
+<div style="text-align:center;margin:16px 0">
+<button class="btn" id="listenPlay" style="font-size:1.05rem;padding:14px 28px">🔊 Nghe câu</button>
+</div>
+<div class="quiz-options" id="listenOptions"></div>
+<div class="quiz-result" id="listenResult"></div>
+<div class="btn-row" style="margin-top:14px">
+<button class="btn accent" id="listenNext" style="display:none">Câu tiếp →</button>
+<button class="btn secondary" id="listenRestart">🔄 Làm lại</button>
+</div>
+<div style="text-align:center;margin-top:10px;font-size:.85rem;color:var(--sub)" id="listenScore"></div>
+</div>
+</div>
+
+<div class="view" id="view-writing">
+<div class="card">
+<select id="writeChapter"></select>
+<p style="font-size:.88rem;color:var(--sub);margin-bottom:10px">Gõ lại chữ Hán hiển thị bên dưới.</p>
+<div class="writing-word" id="writeWord">中文</div>
+<div class="writing-pinyin" id="writePinyin">zhōng wén</div>
+<input type="text" class="writing-input" id="writeInput" placeholder="Gõ chữ Hán..." autocomplete="off">
+<div class="quiz-result" id="writeResult"></div>
+<div class="btn-row" style="margin-top:14px">
+<button class="btn" id="writeCheck">✅ Kiểm tra</button>
+<button class="btn secondary" id="writeSpeak">🔊 Nghe</button>
+<button class="btn accent" id="writeNext">Câu tiếp →</button>
+</div>
+<div style="text-align:center;margin-top:10px;font-size:.85rem;color:var(--sub)" id="writeScore"></div>
+</div>
+</div>
+
+<div class="view" id="view-pinyin">
+<div class="card">
+<select id="pyChapter"></select>
+<p style="font-size:.88rem;color:var(--sub);margin-bottom:10px">Gõ pinyin (không dấu cũng được, ví dụ: "ni hao").</p>
+<div class="writing-word" id="pyHanzi">中文</div>
+<div class="writing-pinyin" id="pyNghia" style="font-size:1rem;color:var(--sub)">Tiếng Trung</div>
+<input type="text" class="writing-input" id="pyInput" placeholder="Gõ pinyin..." autocomplete="off">
+<div class="quiz-result" id="pyResult"></div>
+<div class="btn-row" style="margin-top:14px">
+<button class="btn" id="pyCheck">✅ Kiểm tra</button>
+<button class="btn secondary" id="pySpeak">🔊 Nghe</button>
+<button class="btn accent" id="pyNext">Câu tiếp →</button>
+</div>
+<div style="text-align:center;margin-top:10px;font-size:.85rem;color:var(--sub)" id="pyScore"></div>
+</div>
+</div>
+
+<div class="view" id="view-roleplay">
+<div class="card">
+<h2 style="font-size:1.05rem;margin-bottom:10px">🎭 Đóng vai đối tác</h2>
+<select id="rpScenario">
+<option value="handover">Bàn giao nhà xưởng (Chương 3)</option>
+<option value="banking">Tư vấn vay vốn (Chương 5)</option>
+<option value="negotiation">Đàm phán hợp đồng (Chương 6)</option>
+<option value="host">Tiếp khách, mời cơm (Chương 2)</option>
+<option value="quality">Chất lượng sản phẩm (Chương 4)</option>
+</select>
+<div class="roleplay-scenario" id="rpScenarioText"></div>
+<div class="chat-box" id="rpChat"></div>
+<div class="chat-input-row">
+<input type="text" class="input" id="rpInput" placeholder="Nhập câu tiếng Trung của bạn..." autocomplete="off">
+<button class="btn" id="rpSend">Gửi</button>
+<button class="btn secondary" id="rpSpeakBtn" title="Nghe câu gợi ý">🔊</button>
+</div>
+<div style="font-size:.78rem;color:var(--sub);margin-top:8px">💡 Gợi ý: <span id="rpHint">Nhấn "Bắt đầu" để xem kịch bản</span></div>
+<div class="btn-row" style="margin-top:12px">
+<button class="btn accent" id="rpStart">▶ Bắt đầu</button>
+<button class="btn secondary" id="rpReset">🔄 Làm lại</button>
+</div>
+</div>
+</div>
+
+<div class="view" id="view-search">
+<div class="card">
+<h2 style="font-size:1.05rem;margin-bottom:10px">🔍 Tìm kiếm</h2>
+<div class="search-box">
+<input type="text" class="input" id="searchInput" placeholder="Gõ chữ Hán, pinyin hoặc nghĩa tiếng Việt..." autocomplete="off">
+</div>
+<div id="searchResults"></div>
+</div>
+</div>
+
+<div class="view" id="view-progress">
+<div class="card">
+<h2 style="font-size:1.05rem;margin-bottom:14px">📊 Tiến độ theo chương</h2>
+<div id="progressList"></div>
+</div>
+<div class="card">
+<h2 style="font-size:1.05rem;margin-bottom:14px">📈 Hoạt động 7 ngày</h2>
+<div class="week-chart" id="weekChart"></div>
+<div style="text-align:center;font-size:.8rem;color:var(--sub);margin-top:20px">(Số từ đã đánh dấu thuộc trong ngày)</div>
+</div>
+<div class="card">
+<h2 style="font-size:1.05rem;margin-bottom:12px">🏆 Thành tích</h2>
+<div class="stats-grid">
+<div class="stat"><div class="num" id="pLearned">0</div><div class="lbl">Từ đã thuộc</div></div>
+<div class="stat"><div class="num" id="pQuiz">0</div><div class="lbl">Quiz đúng</div></div>
+<div class="stat"><div class="num" id="pStreak">0</div><div class="lbl">Chuỗi ngày</div></div>
+<div class="stat"><div class="num" id="pSessions">0</div><div class="lbl">Phiên học</div></div>
+</div>
+</div>
+<div class="card">
+<h2 style="font-size:1.05rem;margin-bottom:10px">💾 Sao lưu & Phục hồi</h2>
+<p style="font-size:.85rem;color:var(--sub);margin-bottom:8px">Xuất dữ liệu ra file JSON để backup, hoặc nhập lại khi đổi máy.</p>
+<div class="backup-btns">
+<button class="btn" id="expBtn2">💾 Xuất dữ liệu</button>
+<button class="btn secondary" id="impBtn2">📂 Nhập dữ liệu</button>
+<button class="btn danger" id="progressReset">🗑️ Xóa toàn bộ</button>
+</div>
+<input type="file" id="importFile" accept=".json">
+</div>
+</div>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ DỮ LIỆU TỪ VỰNG ============ */
+const DATA = [];
+function add(c,b,items){items.forEach(it=>DATA.push({...it,c,b}))}
+
+add(1,1,[
+{h:"你好",p:"nǐ hǎo",n:"Xin chào",v:"你好，很高兴认识你。"},
+{h:"您好",p:"nín hǎo",n:"Chào (lịch sự)",v:"您好，欢迎光临。"},
+{h:"早上好",p:"zǎo shang hǎo",n:"Chào buổi sáng",v:"早上好，今天来得早。"},
+{h:"晚上好",p:"wǎn shang hǎo",n:"Chào buổi tối",v:"晚上好，吃饭了吗？"},
+{h:"再见",p:"zài jiàn",n:"Tạm biệt",v:"再见，明天见。"},
+{h:"辛苦了",p:"xīn kǔ le",n:"Vất vả rồi",v:"辛苦了，休息一下吧。"},
+{h:"最近",p:"zuì jìn",n:"Gần đây",v:"最近怎么样？"},
+{h:"怎么样",p:"zěn me yàng",n:"Thế nào",v:"工作怎么样？"},
+{h:"很好",p:"hěn hǎo",n:"Rất tốt",v:"我很好，谢谢。"},
+{h:"还行",p:"hái xíng",n:"Cũng được",v:"还行，有点忙。"},
+{h:"忙",p:"máng",n:"Bận",v:"最近很忙。"},
+{h:"谢谢",p:"xiè xie",n:"Cảm ơn",v:"谢谢你的帮助。"},
+{h:"不客气",p:"bú kè qi",n:"Không có gì",v:"不客气，应该的。"},
+{h:"很高兴认识你",p:"hěn gāo xìng rèn shi nǐ",n:"Rất vui được gặp bạn",v:"很高兴认识你。"},
+{h:"请稍等",p:"qǐng shāo děng",n:"Vui lòng đợi chút",v:"请稍等。"},
+{h:"不好意思",p:"bù hǎo yì si",n:"Xin lỗi",v:"不好意思，让您久等了。"},
+{h:"没关系",p:"méi guān xi",n:"Không sao",v:"没关系。"},
+]);
+add(1,2,[
+{h:"我叫",p:"wǒ jiào",n:"Tôi tên là",v:"我叫Phan Công Thắng。"},
+{h:"姓名",p:"xìng míng",n:"Họ tên",v:"请问您的姓名？"},
+{h:"工作",p:"gōng zuò",n:"Công việc",v:"我在BIDV工作。"},
+{h:"银行",p:"yín háng",n:"Ngân hàng",v:"越南投资发展银行"},
+{h:"经理",p:"jīng lǐ",n:"Giám đốc/Quản lý",v:"我是客户经理。"},
+{h:"负责",p:"fù zé",n:"Phụ trách",v:"我负责企业客户。"},
+{h:"公司",p:"gōng sī",n:"Công ty",v:"这是我的公司。"},
+{h:"工厂",p:"gōng chǎng",n:"Nhà xưởng",v:"工厂在Vũng Áng。"},
+{h:"名片",p:"míng piàn",n:"Danh thiếp",v:"这是我的名片。"},
+{h:"电话",p:"diàn huà",n:"Điện thoại",v:"您的电话是多少？"},
+{h:"号码",p:"hào mǎ",n:"Số",v:"电话号码"},
+{h:"认识",p:"rèn shi",n:"Quen biết",v:"很高兴认识您。"},
+{h:"介绍",p:"jiè shào",n:"Giới thiệu",v:"我介绍一下。"},
+{h:"请多关照",p:"qǐng duō guān zhào",n:"Mong được giúp đỡ",v:"请多关照。"},
+]);
+add(1,3,[
+{h:"今天",p:"jīn tiān",n:"Hôm nay",v:"今天几点？"},
+{h:"明天",p:"míng tiān",n:"Ngày mai",v:"明天见。"},
+{h:"后天",p:"hòu tiān",n:"Ngày kia",v:"后天可以吗？"},
+{h:"上午",p:"shàng wǔ",n:"Buổi sáng",v:"上午9点。"},
+{h:"下午",p:"xià wǔ",n:"Buổi chiều",v:"下午3点。"},
+{h:"点",p:"diǎn",n:"Giờ",v:"三点"},
+{h:"分",p:"fēn",n:"Phút",v:"三十分"},
+{h:"星期",p:"xīng qī",n:"Tuần/Thứ",v:"星期三"},
+{h:"月",p:"yuè",n:"Tháng",v:"五月"},
+{h:"号",p:"hào",n:"Ngày",v:"五号"},
+{h:"方便",p:"fāng biàn",n:"Thuận tiện",v:"您几点方便？"},
+{h:"约",p:"yuē",n:"Hẹn",v:"我们约一下。"},
+{h:"时间",p:"shí jiān",n:"Thời gian",v:"时间可以吗？"},
+{h:"身体",p:"shēn tǐ",n:"Sức khỏe",v:"身体怎么样？"},
+{h:"吃",p:"chī",n:"Ăn",v:"您吃了吗？"},
+]);
+add(1,4,[
+{h:"请",p:"qǐng",n:"Mời",v:"请喝茶。"},
+{h:"喝茶",p:"hē chá",n:"Uống trà",v:"我们喝茶吧。"},
+{h:"咖啡",p:"kā fēi",n:"Cà phê",v:"您喝咖啡吗？"},
+{h:"水",p:"shuǐ",n:"Nước",v:"请喝水。"},
+{h:"吃饭",p:"chī fàn",n:"Ăn cơm",v:"一起吃饭吧。"},
+{h:"一起",p:"yì qǐ",n:"Cùng nhau",v:"我们一起。"},
+{h:"对不起",p:"duì bù qǐ",n:"Xin lỗi",v:"对不起，我迟到了。"},
+{h:"加油",p:"jiā yóu",n:"Cố lên",v:"加油！"},
+{h:"好的",p:"hǎo de",n:"Được",v:"好的，谢谢。"},
+{h:"不用了",p:"bú yòng le",n:"Không cần đâu",v:"不用了，谢谢。"},
+{h:"随便",p:"suí biàn",n:"Tùy ý",v:"随便，都可以。"},
+{h:"休息",p:"xiū xi",n:"Nghỉ ngơi",v:"休息一下吧。"},
+]);
+
+add(2,1,[
+{h:"天气",p:"tiān qì",n:"Thời tiết",v:"今天天气怎么样？"},
+{h:"热",p:"rè",n:"Nóng",v:"今天很热。"},
+{h:"冷",p:"lěng",n:"Lạnh",v:"冬天很冷。"},
+{h:"下雨",p:"xià yǔ",n:"Mưa",v:"明天会下雨。"},
+{h:"晴天",p:"qíng tiān",n:"Trời nắng",v:"今天是晴天。"},
+{h:"交通",p:"jiāo tōng",n:"Giao thông",v:"这边交通方便吗？"},
+{h:"堵车",p:"dǔ chē",n:"Tắc đường",v:"早上经常堵车。"},
+{h:"机场",p:"jī chǎng",n:"Sân bay",v:"机场离这里远吗？"},
+{h:"喜欢",p:"xǐ huan",n:"Thích",v:"您喜欢吃什么？"},
+{h:"旅游",p:"lǚ yóu",n:"Du lịch",v:"我喜欢旅游。"},
+{h:"运动",p:"yùn dòng",n:"Thể thao",v:"您喜欢什么运动？"},
+{h:"文化",p:"wén huà",n:"Văn hóa",v:"越南文化很有意思。"},
+{h:"有意思",p:"yǒu yì si",n:"Thú vị",v:"这个地方很有意思。"},
+{h:"觉得",p:"jué de",n:"Cảm thấy",v:"我觉得很好。"},
+]);
+add(2,2,[
+{h:"接",p:"jiē",n:"Đón",v:"我去接您。"},
+{h:"送",p:"sòng",n:"Đưa",v:"我送您回酒店。"},
+{h:"到",p:"dào",n:"Đến",v:"您到了告诉我。"},
+{h:"出发",p:"chū fā",n:"Xuất phát",v:"我们几点出发？"},
+{h:"路上",p:"lù shang",n:"Trên đường",v:"路上小心。"},
+{h:"酒店",p:"jiǔ diàn",n:"Khách sạn",v:"您住哪个酒店？"},
+{h:"安排",p:"ān pái",n:"Sắp xếp",v:"我来安排。"},
+{h:"改",p:"gǎi",n:"Đổi",v:"时间改到下午。"},
+{h:"确认",p:"què rèn",n:"Xác nhận",v:"我确认一下。"},
+{h:"提前",p:"tí qián",n:"Sớm hơn",v:"提前半小时到。"},
+{h:"迟到",p:"chí dào",n:"Muộn",v:"不好意思，我迟到了。"},
+{h:"准时",p:"zhǔn shí",n:"Đúng giờ",v:"我会准时到。"},
+{h:"行程",p:"xíng chéng",n:"Lịch trình",v:"行程安排好了。"},
+{h:"见面",p:"jiàn miàn",n:"Gặp mặt",v:"我们见面聊。"},
+]);
+add(2,3,[
+{h:"喂",p:"wèi",n:"Alô",v:"喂，您好！"},
+{h:"请问",p:"qǐng wèn",n:"Xin hỏi",v:"请问您是哪位？"},
+{h:"哪位",p:"nǎ wèi",n:"Vị nào",v:"您是哪位？"},
+{h:"找",p:"zhǎo",n:"Tìm/gặp",v:"我找王总。"},
+{h:"稍等",p:"shāo děng",n:"Đợi chút",v:"请稍等。"},
+{h:"转告",p:"zhuǎn gào",n:"Chuyển lời",v:"麻烦您转告他。"},
+{h:"留言",p:"liú yán",n:"Lời nhắn",v:"我可以留言吗？"},
+{h:"回电话",p:"huí diàn huà",n:"Gọi lại",v:"我稍后回电话。"},
+{h:"收到",p:"shōu dào",n:"Nhận được",v:"收到，谢谢。"},
+{h:"回复",p:"huí fù",n:"Trả lời",v:"我稍后回复您。"},
+{h:"语音",p:"yǔ yīn",n:"Tin nhắn thoại",v:"方便发语音吗？"},
+{h:"清楚",p:"qīng chu",n:"Rõ",v:"清楚了吗？"},
+{h:"重复",p:"chóng fù",n:"Nhắc lại",v:"请您重复一下。"},
+{h:"信号",p:"xìn hào",n:"Tín hiệu",v:"信号不好。"},
+]);
+add(2,4,[
+{h:"欢迎",p:"huān yíng",n:"Chào mừng",v:"欢迎来到Vũng Áng。"},
+{h:"经济区",p:"jīng jì qū",n:"Khu kinh tế",v:"这是重点经济区。"},
+{h:"投资",p:"tóu zī",n:"Đầu tư",v:"投资环境很好。"},
+{h:"政策",p:"zhèng cè",n:"Chính sách",v:"政策很优惠。"},
+{h:"优惠",p:"yōu huì",n:"Ưu đãi",v:"税收优惠。"},
+{h:"港口",p:"gǎng kǒu",n:"Cảng",v:"附近有深水港。"},
+{h:"高速公路",p:"gāo sù gōng lù",n:"Cao tốc",v:"高速公路很方便。"},
+{h:"海鲜",p:"hǎi xiān",n:"Hải sản",v:"这边海鲜很好吃。"},
+{h:"特色",p:"tè sè",n:"Đặc sắc",v:"地方特色菜。"},
+{h:"尝",p:"cháng",n:"Nếm/thử",v:"您尝一下。"},
+{h:"干杯",p:"gān bēi",n:"Cạn ly",v:"干杯！"},
+{h:"满意",p:"mǎn yì",n:"Hài lòng",v:"希望您满意。"},
+{h:"合作",p:"hé zuò",n:"Hợp tác",v:"希望合作愉快。"},
+{h:"招待",p:"zhāo dài",n:"Tiếp đãi",v:"谢谢您的招待！"},
+]);add(3,1,[
+{h:"交接",p:"jiāo jiē",n:"Bàn giao",v:"今天交接。"},
+{h:"钥匙",p:"yào shi",n:"Chìa khóa",v:"这是钥匙。"},
+{h:"面积",p:"miàn jī",n:"Diện tích",v:"面积是多少？"},
+{h:"图纸",p:"tú zhǐ",n:"Bản vẽ",v:"这是图纸。"},
+{h:"检查",p:"jiǎn chá",n:"Kiểm tra",v:"我们检查一下。"},
+{h:"项目",p:"xiàng mù",n:"Hạng mục",v:"检查项目"},
+{h:"门",p:"mén",n:"Cửa",v:"门可以锁吗？"},
+{h:"窗",p:"chuāng",n:"Cửa sổ",v:"窗户完好。"},
+{h:"地面",p:"dì miàn",n:"Mặt sàn",v:"地面平整。"},
+{h:"墙",p:"qiáng",n:"Tường",v:"墙面有裂缝。"},
+{h:"完好",p:"wán hǎo",n:"Nguyên vẹn",v:"设备完好。"},
+{h:"损坏",p:"sǔn huài",n:"Hư hỏng",v:"这里有损坏。"},
+{h:"记录",p:"jì lù",n:"Ghi lại",v:"我记录一下。"},
+{h:"签字",p:"qiān zì",n:"Ký tên",v:"请签字确认。"},
+]);
+add(3,2,[
+{h:"电",p:"diàn",n:"Điện",v:"电源在哪里？"},
+{h:"电源",p:"diàn yuán",n:"Nguồn điện",v:"电源在这里。"},
+{h:"水压",p:"shuǐ yā",n:"Áp lực nước",v:"水压不够。"},
+{h:"消防",p:"xiāo fáng",n:"PCCC",v:"消防设备"},
+{h:"设备",p:"shè bèi",n:"Thiết bị",v:"设备齐全。"},
+{h:"灭火器",p:"miè huǒ qì",n:"Bình chữa cháy",v:"灭火器在哪里？"},
+{h:"安全",p:"ān quán",n:"An toàn",v:"注意安全。"},
+{h:"规定",p:"guī dìng",n:"Quy định",v:"这是规定。"},
+{h:"进出",p:"jìn chū",n:"Ra vào",v:"进出需要登记。"},
+{h:"登记",p:"dēng jì",n:"Đăng ký",v:"请登记一下。"},
+{h:"安全帽",p:"ān quán mào",n:"Mũ bảo hộ",v:"必须戴安全帽。"},
+{h:"停电",p:"tíng diàn",n:"Mất điện",v:"明天停电。"},
+{h:"维修",p:"wéi xiū",n:"Bảo trì/sửa",v:"线路维修。"},
+]);
+add(3,3,[
+{h:"修理",p:"xiū lǐ",n:"Sửa chữa",v:"需要修理。"},
+{h:"工人",p:"gōng rén",n:"Công nhân",v:"工人明天来。"},
+{h:"材料",p:"cái liào",n:"Vật liệu",v:"材料到了吗？"},
+{h:"完成",p:"wán chéng",n:"Hoàn thành",v:"什么时候完成？"},
+{h:"进度",p:"jìn dù",n:"Tiến độ",v:"进度怎么样？"},
+{h:"延期",p:"yán qī",n:"Gia hạn/hoãn",v:"可能要延期。"},
+{h:"变更",p:"biàn gēng",n:"Thay đổi",v:"设计变更。"},
+{h:"方案",p:"fāng àn",n:"Phương án",v:"方案发您。"},
+{h:"同意",p:"tóng yì",n:"Đồng ý",v:"我同意。"},
+{h:"不同意",p:"bù tóng yì",n:"Không đồng ý",v:"这个我不同意。"},
+{h:"商量",p:"shāng liang",n:"Bàn bạc",v:"我们商量一下。"},
+{h:"尽快",p:"jǐn kuài",n:"Sớm nhất",v:"请尽快处理。"},
+{h:"处理",p:"chǔ lǐ",n:"Xử lý",v:"请尽快处理。"},
+]);
+add(3,4,[
+{h:"机器",p:"jī qì",n:"Máy móc",v:"机器什么时候到？"},
+{h:"运输",p:"yùn shū",n:"Vận chuyển",v:"运输需要三天。"},
+{h:"安装",p:"ān zhuāng",n:"Lắp đặt",v:"安装工人来了。"},
+{h:"调试",p:"tiáo shì",n:"Chạy thử/hiệu chỉnh",v:"我们调试一下。"},
+{h:"试运行",p:"shì yùn xíng",n:"Chạy thử",v:"试运行三天。"},
+{h:"正常",p:"zhèng cháng",n:"Bình thường",v:"运行正常。"},
+{h:"故障",p:"gù zhàng",n:"Sự cố",v:"有故障。"},
+{h:"零件",p:"líng jiàn",n:"Phụ tùng",v:"缺一个零件。"},
+{h:"技术员",p:"jì shù yuán",n:"Kỹ thuật viên",v:"技术员明天来。"},
+{h:"说明书",p:"shuō míng shū",n:"Hướng dẫn sử dụng",v:"这是说明书。"},
+{h:"操作",p:"cāo zuò",n:"Vận hành",v:"怎么操作？"},
+{h:"培训",p:"péi xùn",n:"Đào tạo",v:"培训工人。"},
+{h:"解决",p:"jiě jué",n:"Giải quyết",v:"我们解决。"},
+]);
+
+add(4,1,[
+{h:"原料",p:"yuán liào",n:"Nguyên liệu",v:"原料什么时候到？"},
+{h:"塑料",p:"sù liào",n:"Nhựa",v:"塑料原料"},
+{h:"颗粒",p:"kē lì",n:"Hạt (nhựa)",v:"塑料颗粒"},
+{h:"模具",p:"mó jù",n:"Khuôn mẫu",v:"模具需要调整。"},
+{h:"调整",p:"tiáo zhěng",n:"Căn chỉnh",v:"调整一下。"},
+{h:"试模",p:"shì mó",n:"Chạy thử khuôn",v:"试模结果怎么样？"},
+{h:"样品",p:"yàng pǐn",n:"Mẫu",v:"这是样品。"},
+{h:"尺寸",p:"chǐ cùn",n:"Kích thước",v:"尺寸不对。"},
+{h:"合格",p:"hé gé",n:"Đạt chuẩn",v:"合格吗？"},
+{h:"不合格",p:"bù hé gé",n:"Không đạt",v:"不合格。"},
+{h:"修改",p:"xiū gǎi",n:"Sửa đổi",v:"需要修改。"},
+{h:"数量",p:"shù liàng",n:"Số lượng",v:"数量多少？"},
+{h:"吨",p:"dūn",n:"Tấn",v:"两吨原料。"},
+{h:"公斤",p:"gōng jīn",n:"Kg",v:"五百公斤。"},
+]);
+add(4,2,[
+{h:"生产",p:"shēng chǎn",n:"Sản xuất",v:"生产进度怎么样？"},
+{h:"计划",p:"jì huà",n:"Kế hoạch",v:"生产计划。"},
+{h:"按时",p:"àn shí",n:"Đúng hạn",v:"能按时完成吗？"},
+{h:"产量",p:"chǎn liàng",n:"Sản lượng",v:"每天产量多少？"},
+{h:"产能",p:"chǎn néng",n:"Công suất",v:"产能够吗？"},
+{h:"生产线",p:"shēng chǎn xiàn",n:"Dây chuyền",v:"几条生产线？"},
+{h:"运转",p:"yùn zhuǎn",n:"Vận hành",v:"机器运转。"},
+{h:"班",p:"bān",n:"Ca",v:"几个班？"},
+{h:"加班",p:"jiā bān",n:"Tăng ca",v:"需要加班。"},
+{h:"效率",p:"xiào lǜ",n:"Hiệu suất",v:"效率怎么样？"},
+{h:"工人",p:"gōng rén",n:"Công nhân",v:"多少工人？"},
+]);
+add(4,3,[
+{h:"质量",p:"zhì liàng",n:"Chất lượng",v:"质量怎么样？"},
+{h:"合格率",p:"hé gé lǜ",n:"Tỷ lệ đạt",v:"合格率95%。"},
+{h:"不良率",p:"bù liáng lǜ",n:"Tỷ lệ lỗi",v:"不良率太高。"},
+{h:"缺陷",p:"quē xiàn",n:"Khuyết điểm",v:"有缺陷。"},
+{h:"裂缝",p:"liè fèng",n:"Nứt",v:"这里有裂缝。"},
+{h:"变形",p:"biàn xíng",n:"Biến dạng",v:"产品变形。"},
+{h:"毛边",p:"máo biān",n:"Bavia",v:"有毛边。"},
+{h:"缺料",p:"quē liào",n:"Thiếu liệu",v:"缺料。"},
+{h:"颜色",p:"yán sè",n:"Màu",v:"颜色不对。"},
+{h:"标准",p:"biāo zhǔn",n:"Tiêu chuẩn",v:"符合标准。"},
+{h:"检验",p:"jiǎn yàn",n:"Kiểm tra",v:"检验一下。"},
+{h:"批次",p:"pī cì",n:"Lô",v:"这批有问题。"},
+{h:"退货",p:"tuì huò",n:"Trả hàng",v:"需要退货。"},
+{h:"改进",p:"gǎi jìn",n:"Cải tiến",v:"需要改进。"},
+]);
+add(4,4,[
+{h:"仓库",p:"cāng kù",n:"Kho",v:"货放在仓库。"},
+{h:"库存",p:"kù cún",n:"Tồn kho",v:"库存多少？"},
+{h:"货物",p:"huò wù",n:"Hàng hóa",v:"货物到了。"},
+{h:"区域",p:"qū yù",n:"Khu vực",v:"存放区域。"},
+{h:"清点",p:"qīng diǎn",n:"Kiểm đếm",v:"清点一下。"},
+{h:"单子",p:"dān zi",n:"Phiếu/đơn",v:"这是单子。"},
+{h:"签收",p:"qiān shōu",n:"Ký nhận",v:"请签收。"},
+{h:"发货",p:"fā huò",n:"Gửi hàng",v:"今天发货。"},
+{h:"到货",p:"dào huò",n:"Hàng đến",v:"明天到货。"},
+{h:"缺",p:"quē",n:"Thiếu",v:"缺两箱。"},
+{h:"错",p:"cuò",n:"Sai",v:"发错了。"},
+{h:"赔偿",p:"péi cháng",n:"Bồi thường",v:"需要赔偿。"},
+]);
+
+/* ============ KỊCH BẢN ĐÓNG VAI ============ */
+const SCENARIOS = {
+handover:{name:"Bàn giao nhà xưởng",intro:"王总 đến nhận bàn giao nhà xưởng. Hãy chào, bàn giao chìa khóa, kiểm tra hạng mục.",steps:[
+{bot:"王总，早上好！欢迎来到工厂。",py:"Wáng zǒng, zǎo shang hǎo! Huān yíng lái dào gōng chǎng.",vi:"Anh Vương, chào buổi sáng! Chào mừng đến xưởng.",hint:"Chào lại: 早上好！"},
+{bot:"今天我们把厂房交接一下，这是钥匙，一共五把。",py:"Jīn tiān wǒ men bǎ chǎng fáng jiāo jiē yí xià, zhè shì yào shi, yí gòng wǔ bǎ.",vi:"Hôm nay chúng ta bàn giao xưởng, đây là chìa khóa, tổng 5 chiếc.",hint:"Đáp: 好的，谢谢。"},
+{bot:"厂房面积是多少？",py:"Chǎng fáng miàn jī shì duō shao?",vi:"Diện tích nhà xưởng là bao nhiêu?",hint:"Trả lời: 一共两千平方米。"},
+{bot:"我们检查一下各个项目吧。",py:"Wǒ men jiǎn chá yí xià gè gè xiàng mù ba.",vi:"Chúng ta kiểm tra từng hạng mục nhé.",hint:"Đồng ý: 好的。"},
+{bot:"这里地面有点损坏，我记录一下。",py:"Zhè lǐ dì miàn yǒu diǎn sǔn huài, wǒ jì lù yí xià.",vi:"Mặt sàn chỗ này hơi hỏng, tôi ghi lại.",hint:"Hỏi: 什么时候能修好？"},
+{bot:"三天内修好。请签字确认。",py:"Sān tiān nèi xiū hǎo. Qǐng qiān zì què rèn.",vi:"Sửa xong trong 3 ngày. Mời ký xác nhận.",hint:"Đáp: 好的，我签字。"}]},
+banking:{name:"Tư vấn vay vốn",intro:"Khách hàng Trung Quốc muốn tìm hiểu khoản vay. Hãy tư vấn lãi suất, hạn mức, thế chấp.",steps:[
+{bot:"您好！我想了解贷款。",py:"Nín hǎo! Wǒ xiǎng liǎo jiě dài kuǎn.",vi:"Chào anh! Tôi muốn tìm hiểu khoản vay.",hint:"Chào: 您好！"},
+{bot:"贷款利率是多少？",py:"Dài kuǎn lì lǜ shì duō shao?",vi:"Lãi suất vay bao nhiêu?",hint:"Trả lời: 年利率6%。"},
+{bot:"额度能贷多少？",py:"É dù néng dài duō shao?",vi:"Hạn mức vay được bao nhiêu?",hint:"Trả lời: 最高五百万人民币。"},
+{bot:"需要什么抵押？",py:"Xū yào shén me dǐ yā?",vi:"Cần thế chấp gì?",hint:"Trả lời: 需要房产或土地抵押。"},
+{bot:"审批需要多久？",py:"Shěn pī xū yào duō jiǔ?",vi:"Phê duyệt mất bao lâu?",hint:"Trả lời: 两到三周。"},
+{bot:"好的，谢谢！请发我资料清单。",py:"Hǎo de, xiè xie! Qǐng fā wǒ zī liào qīng dān.",vi:"Được, cảm ơn! Nhờ gửi tôi danh mục hồ sơ.",hint:"Đáp: 好的，马上发您。"}]},
+negotiation:{name:"Đàm phán hợp đồng",intro:"Đối tác muốn thương lượng giá và điều khoản. Hãy đàm phán khéo léo.",steps:[
+{bot:"我们看一下合同条款。",py:"Wǒ men kàn yí xià hé tóng tiáo kuǎn.",vi:"Chúng ta xem điều khoản hợp đồng.",hint:"Đồng ý: 好的。"},
+{bot:"价格能再优惠一点吗？",py:"Jià gé néng zài yōu huì yì diǎn ma?",vi:"Giá có thể ưu đãi thêm không?",hint:"Đề xuất: 如果签三年，可以给5%折扣。"},
+{bot:"付款方式是什么？",py:"Fù kuǎn fāng shì shì shén me?",vi:"Phương thức thanh toán là gì?",hint:"Trả lời: 按季度付款。"},
+{bot:"违约金太高了，能降一点吗？",py:"Wéi yuē jīn tài gāo le, néng jiàng yì diǎn ma?",vi:"Phí vi phạm cao quá, giảm chút được không?",hint:"Đề xuất: 我们各让一步吧。"},
+{bot:"这个方案我们接受。",py:"Zhè ge fāng àn wǒ men jiē shòu.",vi:"Phương án này chúng tôi chấp nhận.",hint:"Kết thúc: 签字后合同生效。"}]},
+host:{name:"Tiếp khách, mời cơm",intro:"Đối tác đến thăm xưởng. Hãy tiếp đón chu đáo, mời trà, giới thiệu và mời cơm.",steps:[
+{bot:"您好！今天天气真热。",py:"Nín hǎo! Jīn tiān tiān qì zhēn rè.",vi:"Chào anh! Hôm nay trời nóng thật.",hint:"Đáp: 是啊，请进，请坐。"},
+{bot:"您喝咖啡还是茶？",py:"Nín hē kā fēi hái shi chá?",vi:"Anh uống cà phê hay trà?",hint:"Trả lời: 我喝茶，谢谢。"},
+{bot:"这里环境不错。",py:"Zhè lǐ huán jìng bú cuò.",vi:"Môi trường ở đây tốt thật.",hint:"Giới thiệu: 这是重点经济区，政策很优惠。"},
+{bot:"听起来不错，投资环境很好。",py:"Tīng qǐ lái bú cuò, tóu zī huán jìng hěn hǎo.",vi:"Nghe hay đấy, môi trường đầu tư tốt.",hint:"Mời cơm: 晚上我请您吃饭。"},
+{bot:"太好了，谢谢！",py:"Tài hǎo le, xiè xie!",vi:"Tốt quá, cảm ơn!",hint:"Mời: 请随便吃，干杯！"}]},
+quality:{name:"Chất lượng sản phẩm",intro:"Đối tác phản hồi về chất lượng lô hàng. Hãy xử lý khéo léo.",steps:[
+{bot:"这批质量怎么样？",py:"Zhè pī zhì liàng zěn me yàng?",vi:"Chất lượng lô này thế nào?",hint:"Trả lời: 合格率95%，不良率5%。"},
+{bot:"不良率太高了。有什么缺陷？",py:"Bù liáng lǜ tài gāo le. Yǒu shén me quē xiàn?",vi:"Tỷ lệ lỗi cao quá. Có khuyết điểm gì?",hint:"Mô tả: 有裂缝和毛边。"},
+{bot:"不符合标准，需要改进。",py:"Bù fú hé biāo zhǔn, xū yào gǎi jìn.",vi:"Không đúng tiêu chuẩn, cần cải tiến.",hint:"Cam kết: 我们马上处理。"},
+{bot:"这批先全检，可以吗？",py:"Zhè pī xiān quán jiǎn, kě yǐ ma?",vi:"Lô này kiểm tra toàn bộ trước, được không?",hint:"Đồng ý: 可以，没问题。"},
+{bot:"好的，请提供新样品。",py:"Hǎo de, qǐng tí gōng xīn yàng pǐn.",vi:"Được, nhờ cung cấp mẫu mới.",hint:"Đáp: 样品明天给您。"}]}
+};/* ============ DỮ LIỆU CHƯƠNG 5-6 ============ */
+add(5,1,[
+{h:"租金",p:"zū jīn",n:"Tiền thuê",v:"租金是多少？"},
+{h:"押金",p:"yā jīn",n:"Đặt cọc",v:"押金怎么算？"},
+{h:"预付",p:"yù fù",n:"Trả trước",v:"预付三个月。"},
+{h:"定金",p:"dìng jīn",n:"Tiền đặt cọc",v:"付定金。"},
+{h:"付款",p:"fù kuǎn",n:"Thanh toán",v:"付款方式？"},
+{h:"期限",p:"qī xiàn",n:"Thời hạn",v:"付款期限。"},
+{h:"每月",p:"měi yuè",n:"Hàng tháng",v:"每月五号。"},
+{h:"季度",p:"jì dù",n:"Quý",v:"按季度付。"},
+{h:"价格",p:"jià gé",n:"Giá",v:"价格多少？"},
+{h:"涨价",p:"zhǎng jià",n:"Tăng giá",v:"明年涨价。"},
+{h:"降",p:"jiàng",n:"Giảm",v:"能降一点吗？"},
+{h:"合同",p:"hé tóng",n:"Hợp đồng",v:"签合同。"},
+{h:"协商",p:"xié shāng",n:"Thương lượng",v:"我们协商。"},
+]);
+add(5,2,[
+{h:"转账",p:"zhuǎn zhàng",n:"Chuyển khoản",v:"请转账。"},
+{h:"账户",p:"zhàng hù",n:"Tài khoản",v:"账户号码。"},
+{h:"到账",p:"dào zhàng",n:"Vào tài khoản",v:"已经到账。"},
+{h:"金额",p:"jīn é",n:"Số tiền",v:"金额多少？"},
+{h:"发票",p:"fā piào",n:"Hóa đơn",v:"开发票。"},
+{h:"收据",p:"shōu jù",n:"Biên lai",v:"这是收据。"},
+{h:"凭证",p:"píng zhèng",n:"Chứng từ",v:"付款凭证。"},
+{h:"债务",p:"zhài wù",n:"Nợ",v:"还债务。"},
+{h:"欠",p:"qiàn",n:"Nợ/thiếu",v:"欠多少钱？"},
+{h:"余额",p:"yú é",n:"Số dư",v:"余额不足。"},
+{h:"对账",p:"duì zhàng",n:"Đối chiếu",v:"我们对账。"},
+{h:"错误",p:"cuò wù",n:"Sai sót",v:"有错误。"},
+{h:"补",p:"bǔ",n:"Bổ sung",v:"补一下。"},
+]);
+add(5,3,[
+{h:"开户",p:"kāi hù",n:"Mở tài khoản",v:"开账户需要什么材料？"},
+{h:"护照",p:"hù zhào",n:"Hộ chiếu",v:"护照复印件。"},
+{h:"营业执照",p:"yíng yè zhí zhào",n:"Giấy phép kinh doanh",v:"营业执照。"},
+{h:"网银",p:"wǎng yín",n:"Internet Banking",v:"开通网银。"},
+{h:"汇款",p:"huì kuǎn",n:"Chuyển tiền",v:"汇款到国外。"},
+{h:"国际",p:"guó jì",n:"Quốc tế",v:"国际汇款。"},
+{h:"国内",p:"guó nèi",n:"Trong nước",v:"国内转账。"},
+{h:"汇率",p:"huì lǜ",n:"Tỷ giá",v:"今天汇率多少？"},
+{h:"美元",p:"měi yuán",n:"USD",v:"美元账户。"},
+{h:"人民币",p:"rén mín bì",n:"NDT",v:"人民币结算。"},
+{h:"外汇",p:"wài huì",n:"Ngoại tệ",v:"外汇管理。"},
+{h:"手续费",p:"shǒu xù fèi",n:"Phí giao dịch",v:"手续费多少？"},
+{h:"电报费",p:"diàn bào fèi",n:"Phí điện báo",v:"电报费。"},
+]);
+add(5,4,[
+{h:"贷款",p:"dài kuǎn",n:"Khoản vay",v:"贷款利率是多少？"},
+{h:"利率",p:"lì lǜ",n:"Lãi suất",v:"年利率6%。"},
+{h:"年利率",p:"nián lì lǜ",n:"Lãi suất năm",v:"年利率多少？"},
+{h:"额度",p:"é dù",n:"Hạn mức",v:"额度多少？"},
+{h:"抵押",p:"dǐ yā",n:"Thế chấp",v:"抵押物。"},
+{h:"担保",p:"dān bǎo",n:"Bảo lãnh",v:"需要担保。"},
+{h:"信用",p:"xìn yòng",n:"Tín dụng",v:"信用贷款。"},
+{h:"还款",p:"huán kuǎn",n:"Trả nợ",v:"还款方式。"},
+{h:"分期",p:"fēn qī",n:"Trả góp",v:"分期还款。"},
+{h:"审批",p:"shěn pī",n:"Phê duyệt",v:"审批时间。"},
+{h:"资料",p:"zī liào",n:"Hồ sơ",v:"准备资料。"},
+{h:"许可证",p:"xǔ kě zhèng",n:"Giấy phép",v:"投资许可证。"},
+{h:"法律",p:"fǎ lǜ",n:"Pháp lý",v:"法律文件。"},
+]);
+
+add(6,1,[
+{h:"合同",p:"hé tóng",n:"Hợp đồng",v:"我们看一下条款。"},
+{h:"条款",p:"tiáo kuǎn",n:"Điều khoản",v:"这一条需要修改。"},
+{h:"生效",p:"shēng xiào",n:"Có hiệu lực",v:"签字后生效。"},
+{h:"终止",p:"zhōng zhǐ",n:"Chấm dứt",v:"提前终止。"},
+{h:"续签",p:"xù qiān",n:"Gia hạn",v:"续签合同。"},
+{h:"折扣",p:"zhé kòu",n:"Chiết khấu",v:"给个折扣吧。"},
+{h:"付款方式",p:"fù kuǎn fāng shì",n:"Phương thức thanh toán",v:"付款方式是什么？"},
+{h:"违约金",p:"wéi yuē jīn",n:"Phí vi phạm",v:"违约金多少？"},
+{h:"责任",p:"zé rèn",n:"Trách nhiệm",v:"责任怎么分？"},
+{h:"考虑",p:"kǎo lǜ",n:"Xem xét",v:"我们考虑一下。"},
+{h:"接受",p:"jiē shòu",n:"Chấp nhận",v:"这个方案我们接受。"},
+]);
+add(6,2,[
+{h:"同意",p:"tóng yì",n:"Đồng ý",v:"我同意。"},
+{h:"赞成",p:"zàn chéng",n:"Tán thành",v:"我赞成这个方案。"},
+{h:"没问题",p:"méi wèn tí",n:"Không vấn đề",v:"没问题，可以。"},
+{h:"恐怕",p:"kǒng pà",n:"E rằng",v:"这个恐怕不行。"},
+{h:"困难",p:"kùn nan",n:"Khó khăn",v:"这个有困难。"},
+{h:"换",p:"huàn",n:"Đổi",v:"我们换个方案。"},
+{h:"建议",p:"jiàn yì",n:"Đề nghị",v:"我建议..."},
+{h:"理解",p:"lǐ jiě",n:"Hiểu",v:"我理解您的想法。"},
+{h:"但是",p:"dàn shì",n:"Nhưng",v:"但是..."},
+{h:"折中",p:"zhé zhōng",n:"Thỏa hiệp",v:"我们折中一下。"},
+{h:"各让一步",p:"gè ràng yí bù",n:"Mỗi bên nhường một bước",v:"我们各让一步吧。"},
+]);
+add(6,3,[
+{h:"延长",p:"yán cháng",n:"Kéo dài",v:"延长期限。"},
+{h:"扩大",p:"kuò dà",n:"Mở rộng",v:"扩大面积。"},
+{h:"增加",p:"zēng jiā",n:"Tăng thêm",v:"增加生产线。"},
+{h:"计划",p:"jì huà",n:"Kế hoạch",v:"投资计划。"},
+{h:"阶段",p:"jiē duàn",n:"Giai đoạn",v:"第二阶段。"},
+{h:"预计",p:"yù jì",n:"Dự kiến",v:"预计明年。"},
+{h:"机会",p:"jī huì",n:"Cơ hội",v:"合作机会。"},
+{h:"共赢",p:"gòng yíng",n:"Cùng thắng",v:"合作共赢。"},
+{h:"支持",p:"zhī chí",n:"Hỗ trợ",v:"政府支持。"},
+{h:"发展",p:"fā zhǎn",n:"Phát triển",v:"共同发展。"},
+]);
+add(6,4,[
+{h:"位置",p:"wèi zhì",n:"Vị trí",v:"位置很好。"},
+{h:"优势",p:"yōu shì",n:"Ưu thế",v:"有区位优势。"},
+{h:"税收",p:"shuì shōu",n:"Thuế",v:"税收优惠。"},
+{h:"土地",p:"tǔ dì",n:"Đất",v:"土地租金。"},
+{h:"劳动力",p:"láo dòng lì",n:"Lao động",v:"劳动力充足。"},
+{h:"配套",p:"pèi tào",n:"Hạ tầng phụ trợ",v:"配套完善。"},
+{h:"环境",p:"huán jìng",n:"Môi trường",v:"投资环境。"},
+{h:"潜力",p:"qián lì",n:"Tiềm năng",v:"发展潜力大。"},
+{h:"考察",p:"kǎo chá",n:"Khảo sát",v:"欢迎来考察。"},
+]);
+
+/* ============ DỮ LIỆU GIÁO TRÌNH 24 BÀI ============ */
+const GT_DATA = {};
+
+GT_DATA["1-1"] = {
+title:"Bài 1: Ôn phát âm & Chào hỏi cơ bản",
+mucTieu:"Phát âm đúng 4 thanh điệu + thanh nhẹ. Chào hỏi đầu/cuối ngày. Phản xạ chào – đáp trong 3 giây.",
+tuVung:[["你好","nǐ hǎo","Xin chào"],["您好","nín hǎo","Chào (lịch sự)"],["早上好","zǎo shang hǎo","Chào buổi sáng"],["晚上好","wǎn shang hǎo","Chào buổi tối"],["再见","zài jiàn","Tạm biệt"],["辛苦了","xīn kǔ le","Vất vả rồi"],["最近","zuì jìn","Gần đây"],["怎么样","zěn me yàng","Thế nào"],["很好","hěn hǎo","Rất tốt"],["还行","hái xíng","Cũng được"],["忙","máng","Bận"],["谢谢","xiè xie","Cảm ơn"],["不客气","bú kè qi","Không có gì"]],
+mauCau:[["你好！最近怎么样？","Nǐ hǎo! Zuì jìn zěn me yàng?","Chào! Gần đây thế nào?","Gặp đối tác"],["我很好，谢谢。你呢？","Wǒ hěn hǎo, xiè xie. Nǐ ne?","Tôi khỏe, cảm ơn. Còn bạn?","Đáp lời"],["还行，有点忙。","Hái xíng, yǒu diǎn máng.","Cũng được, hơi bận.","Trả lời thật"],["辛苦了！","Xīn kǔ le!","Vất vả rồi!","Khen ngợi"],["您先请。","Nín xiān qǐng.","Ngài mời trước.","Lịch sự"],["再见，明天见。","Zài jiàn, míng tiān jiàn.","Tạm biệt, mai gặp.","Kết thúc"],["很高兴认识你。","Hěn gāo xìng rèn shi nǐ.","Rất vui được gặp bạn.","Lần đầu gặp"],["请稍等。","Qǐng shāo děng.","Vui lòng đợi chút.","Giữ khách"],["不好意思，让您久等了。","Bù hǎo yì si, ràng nín jiǔ děng le.","Xin lỗi, để ngài đợi lâu.","Khách đến muộn"],["没关系。","Méi guān xi.","Không sao.","Đáp lời xin lỗi"]],
+hoiThoai:[{title:"Gặp đối tác tại xưởng",lines:[["A (bạn)","王总，早上好！最近怎么样？","Wáng zǒng, zǎo shang hǎo! Zuì jìn zěn me yàng?","Anh Vương, chào buổi sáng! Gần đây thế nào?"],["B (đối tác)","还行，有点忙。你呢？","Hái xíng, yǒu diǎn máng. Nǐ ne?","Cũng được, hơi bận. Còn anh?"],["A","我也很忙，不过很好。谢谢关心！","Wǒ yě hěn máng, bú guò hěn hǎo. Xiè xie guān xīn!","Tôi cũng bận, nhưng vẫn khỏe. Cảm ơn quan tâm!"],["B","辛苦了！","Xīn kǔ le!","Vất vả rồi!"]]},{title:"Chào tạm biệt",lines:[["A","今天麻烦您了，谢谢！","Jīn tiān má fan nín le, xiè xie!","Hôm nay làm phiền ngài, cảm ơn!"],["B","不客气，应该的。再见！","Bú kè qi, yīng gāi de. Zài jiàn!","Không có gì, nên làm mà. Tạm biệt!"],["A","再见，明天见！","Zài jiàn, míng tiān jiàn!","Tạm biệt, mai gặp!"]]}],
+baiTap:["Đóng vai: Giáo viên đóng vai đối tác đến xưởng sớm. Bạn chào, hỏi thăm, mời vào.","Nghe – nhắc lại: Giáo viên đọc 10 câu, bạn nhắc lại không nhìn tài liệu.","Điền từ: 你好！最近____怎么样？ (đáp: 工作 / 生活 / 身体)","Phản xạ 3 giây: Giáo viên nói \"谢谢！\" – bạn phải đáp trong 3 giây."],
+baiVeNha:["Ghi âm 5 câu chào hỏi, gửi giáo viên sửa phát âm.","Mỗi ngày dùng 1 câu chào với đối tác thật (qua WeChat hoặc gặp mặt).","Tự đánh giá: Tôi đã nói được mấy câu mà không nhìn giấy? (___/10)"]
+};
+
+GT_DATA["1-2"] = {
+title:"Bài 2: Giới thiệu bản thân, công việc & Số đếm",
+mucTieu:"Giới thiệu tên, chức vụ, nơi làm việc, trách nhiệm. Đọc số đếm 1–100, số điện thoại. Trao đổi danh thiếp.",
+tuVung:[["我叫","wǒ jiào","Tôi tên là"],["姓名","xìng míng","Họ tên"],["工作","gōng zuò","Công việc"],["银行","yín háng","Ngân hàng"],["经理","jīng lǐ","Giám đốc/Quản lý"],["负责","fù zé","Phụ trách"],["公司","gōng sī","Công ty"],["工厂","gōng chǎng","Nhà xưởng"],["名片","míng piàn","Danh thiếp"],["电话","diàn huà","Điện thoại"],["号码","hào mǎ","Số"],["认识","rèn shi","Quen biết"],["介绍","jiè shào","Giới thiệu"]],
+mauCau:[["我叫Phan Công Thắng。","Wǒ jiào Phan Công Thắng.","Tôi tên Phan Công Thắng.","Tự giới thiệu"],["我在BIDV工作。","Wǒ zài BIDV gōng zuò.","Tôi làm ở BIDV.","Giới thiệu nơi làm"],["我是客户经理。","Wǒ shì kè hù jīng lǐ.","Tôi là quản lý khách hàng.","Chức vụ"],["我负责企业客户。","Wǒ fù zé qǐ yè kè hù.","Tôi phụ trách khách doanh nghiệp.","Trách nhiệm"],["这是我的名片。","Zhè shì wǒ de míng piàn.","Đây là danh thiếp của tôi.","Trao danh thiếp"],["您的电话是多少？","Nín de diàn huà shì duō shao?","Số điện thoại của ngài là?","Hỏi số"],["我的电话是0905…","Wǒ de diàn huà shì…","Số tôi là…","Trả lời"],["工厂在Vũng Áng。","Gōng chǎng zài Vũng Áng.","Nhà xưởng ở Vũng Áng.","Giới thiệu địa điểm"],["我负责这个项目。","Wǒ fù zé zhè ge xiàng mù.","Tôi phụ trách dự án này.","Công việc cụ thể"],["请多关照。","Qǐng duō guān zhào.","Mong được giúp đỡ.","Kết thúc giới thiệu"]],
+hoiThoai:[{title:"Trao danh thiếp lần đầu gặp",lines:[["A (bạn)","您好！我叫Phan Công Thắng，在BIDV工作。","Nín hǎo! Wǒ jiào Phan Công Thắng, zài BIDV gōng zuò.","Chào ngài! Tôi tên Phan Công Thắng, làm ở BIDV."],["B","您好！我姓王，是工厂的经理。","Nín hǎo! Wǒ xìng Wáng, shì gōng chǎng de jīng lǐ.","Chào anh! Tôi họ Vương, là giám đốc nhà xưởng."],["A","很高兴认识您。这是我的名片。","Hěn gāo xìng rèn shi nín. Zhè shì wǒ de míng piàn.","Rất vui được gặp ngài. Đây là danh thiếp của tôi."],["B","谢谢！请多关照。","Xiè xie! Qǐng duō guān zhào.","Cảm ơn! Mong được giúp đỡ."]]}],
+baiTap:["Tự giới thiệu 30 giây không nhìn giấy: tên, nơi làm, chức vụ, nhà xưởng.","Đọc số: Giáo viên đọc 10 số điện thoại, bạn ghi lại.","Đóng vai: Trao danh thiếp với 3 người khác nhau."],
+baiVeNha:["Viết 5 câu giới thiệu bản thân bằng chữ Hán (có pinyin).","Thực hành trao danh thiếp với đồng nghiệp (nói tiếng Trung).","Tự đánh giá: Tôi giới thiệu được bản thân trong bao nhiêu giây? ___"]
+};
+
+GT_DATA["1-3"] = {
+title:"Bài 3: Thời gian, hẹn gặp & Hỏi thăm",
+mucTieu:"Nói giờ, ngày, thứ, tháng. Hẹn gặp, xác nhận lịch. Hỏi thăm sức khỏe, ăn uống.",
+tuVung:[["今天","jīn tiān","Hôm nay"],["明天","míng tiān","Ngày mai"],["后天","hòu tiān","Ngày kia"],["上午","shàng wǔ","Buổi sáng"],["下午","xià wǔ","Buổi chiều"],["点","diǎn","Giờ"],["分","fēn","Phút"],["星期","xīng qī","Tuần/Thứ"],["月","yuè","Tháng"],["号","hào","Ngày"],["方便","fāng biàn","Thuận tiện"],["约","yuē","Hẹn"],["时间","shí jiān","Thời gian"],["身体","shēn tǐ","Sức khỏe"],["吃","chī","Ăn"]],
+mauCau:[["今天几号？","Jīn tiān jǐ hào?","Hôm nay ngày mấy?","Hỏi ngày"],["今天五月十号，星期三。","Jīn tiān wǔ yuè shí hào, xīng qī sān.","Hôm nay 10/5, thứ Tư.","Trả lời"],["您几点方便？","Nín jǐ diǎn fāng biàn?","Ngài mấy giờ thuận tiện?","Hẹn giờ"],["下午三点可以吗？","Xià wǔ sān diǎn kě yǐ ma?","3 giờ chiều được không?","Đề xuất"],["可以，没问题。","Kě yǐ, méi wèn tí.","Được, không vấn đề.","Đồng ý"],["我们约在工厂见面。","Wǒ men yuē zài gōng chǎng jiàn miàn.","Chúng ta hẹn gặp ở xưởng.","Địa điểm"],["您身体怎么样？","Nín shēn tǐ zěn me yàng?","Sức khỏe ngài thế nào?","Hỏi thăm"],["您吃了吗？","Nín chī le ma?","Ngài ăn chưa?","Chào thân mật"],["我吃过了，谢谢。","Wǒ chī guò le, xiè xie.","Tôi ăn rồi, cảm ơn.","Đáp"],["明天上午九点，可以吗？","Míng tiān shàng wǔ jiǔ diǎn, kě yǐ ma?","Mai 9h sáng, được không?","Hẹn cụ thể"]],
+hoiThoai:[{title:"Hẹn gặp tại xưởng",lines:[["A (bạn)","王总，明天您几点方便？","Wáng zǒng, míng tiān nín jǐ diǎn fāng biàn?","Anh Vương, mai mấy giờ anh thuận tiện?"],["B","上午十点可以吗？","Shàng wǔ shí diǎn kě yǐ ma?","10 giờ sáng được không?"],["A","可以，没问题。我们约在工厂见面。","Kě yǐ, méi wèn tí. Wǒ men yuē zài gōng chǎng jiàn miàn.","Được, không vấn đề. Chúng ta hẹn gặp ở xưởng."],["B","好的，明天见。","Hǎo de, míng tiān jiàn.","Được, mai gặp."]]}],
+baiTap:["Nói giờ: Giáo viên chỉ đồng hồ, bạn nói giờ bằng tiếng Trung (10 lần).","Hẹn gặp: Đóng vai hẹn 3 cuộc gặp khác nhau (sáng, chiều, tối).","Nghe – ghi: Giáo viên đọc 5 câu hẹn, bạn ghi lại giờ/ngày."],
+baiVeNha:["Mỗi ngày viết 1 câu hẹn gặp bằng tiếng Trung.","Thực hành hẹn gặp đối tác thật (qua WeChat).","Tự đánh giá: Tôi nói đúng giờ/ngày chưa? ___"]
+};
+
+GT_DATA["1-4"] = {
+title:"Bài 4: Mời trà – nước – cơm & Cảm xúc",
+mucTieu:"Mời trà, nước, cà phê, cơm. Cảm ơn, xin lỗi, động viên. Ôn tập phản xạ toàn chương.",
+tuVung:[["请","qǐng","Mời"],["喝茶","hē chá","Uống trà"],["咖啡","kā fēi","Cà phê"],["水","shuǐ","Nước"],["吃饭","chī fàn","Ăn cơm"],["一起","yì qǐ","Cùng nhau"],["对不起","duì bù qǐ","Xin lỗi"],["加油","jiā yóu","Cố lên"],["好的","hǎo de","Được"],["不用了","bú yòng le","Không cần đâu"],["随便","suí biàn","Tùy ý"]],
+mauCau:[["请喝茶。","Qǐng hē chá.","Mời uống trà.","Mời khách"],["您喝咖啡还是茶？","Nín hē kā fēi hái shi chá?","Ngài uống cà phê hay trà?","Hỏi ý"],["我喝茶，谢谢。","Wǒ hē chá, xiè xie.","Tôi uống trà, cảm ơn.","Đáp"],["一起吃饭吧。","Yì qǐ chī fàn ba.","Cùng ăn cơm nhé.","Mời cơm"],["好的，没问题。","Hǎo de, méi wèn tí.","Được, không vấn đề.","Đồng ý"],["不用了，谢谢。","Bú yòng le, xiè xie.","Không cần đâu, cảm ơn.","Từ chối lịch sự"],["对不起，我迟到了。","Duì bù qǐ, wǒ chí dào le.","Xin lỗi, tôi đến muộn.","Xin lỗi"],["没关系，请坐。","Méi guān xi, qǐng zuò.","Không sao, mời ngồi.","Đáp"],["加油！","Jiā yóu!","Cố lên!","Động viên"],["辛苦了，休息一下。","Xīn kǔ le, xiū xi yí xià.","Vất vả rồi, nghỉ chút.","Quan tâm"]],
+hoiThoai:[{title:"Mời khách tại xưởng",lines:[["A (bạn)","王总，请坐。您喝咖啡还是茶？","Wáng zǒng, qǐng zuò. Nín hē kā fēi hái shi chá?","Anh Vương, mời ngồi. Anh uống cà phê hay trà?"],["B","我喝茶，谢谢。","Wǒ hē chá, xiè xie.","Tôi uống trà, cảm ơn."],["A","好的，请稍等。… 请喝茶。","Hǎo de, qǐng shāo děng. … Qǐng hē chá.","Được, đợi chút. … Mời uống trà."],["B","谢谢！","Xiè xie!","Cảm ơn!"],["A","不客气。今天辛苦了，休息一下。","Bú kè qi. Jīn tiān xīn kǔ le, xiū xi yí xià.","Không có gì. Hôm nay vất vả rồi, nghỉ chút."]]}],
+baiTap:["Đóng vai mời khách: Giáo viên đóng 3 vai khách khác nhau.","Phản xạ cảm xúc: Giáo viên nói 1 câu, bạn đáp lại phù hợp.","Ôn tập toàn chương: Hội thoại 5 phút không nhìn tài liệu."],
+baiVeNha:["Ghi âm 1 đoạn hội thoại hoàn chỉnh.","Thực hành mời trà/nước với đối tác thật.","Tự đánh giá: Tôi đã làm chủ 4 bài chưa? (___/10)"]
+};
+
+GT_DATA["2-1"] = {
+title:"Bài 5: Thời tiết – Giao thông – Sở thích",
+mucTieu:"Hỏi và trả lời về thời tiết, giao thông. Trao đổi sở thích cá nhân. Tạo không khí thân mật.",
+tuVung:[["天气","tiān qì","Thời tiết"],["热","rè","Nóng"],["冷","lěng","Lạnh"],["下雨","xià yǔ","Mưa"],["晴天","qíng tiān","Trời nắng"],["交通","jiāo tōng","Giao thông"],["堵车","dǔ chē","Tắc đường"],["机场","jī chǎng","Sân bay"],["喜欢","xǐ huan","Thích"],["旅游","lǚ yóu","Du lịch"],["运动","yùn dòng","Thể thao"],["文化","wén huà","Văn hóa"],["有意思","yǒu yì si","Thú vị"],["觉得","jué de","Cảm thấy"]],
+mauCau:[["今天天气怎么样？","Jīn tiān tiān qì zěn me yàng?","Hôm nay thời tiết thế nào?","Mở đầu câu chuyện"],["今天很热，三十八度。","Jīn tiān hěn rè, sān shí bā dù.","Hôm nay nóng, 38 độ.","Trả lời"],["这边交通方便吗？","Zhè biān jiāo tōng fāng biàn ma?","Giao thông ở đây có thuận tiện không?","Hỏi thăm"],["很方便，离机场不远。","Hěn fāng biàn, lí jī chǎng bù yuǎn.","Rất thuận tiện, cách sân bay không xa.","Trả lời"],["早上经常堵车。","Zǎo shang jīng cháng dǔ chē.","Buổi sáng thường tắc đường.","Chia sẻ"],["您喜欢吃什么？","Nín xǐ huan chī shén me?","Ngài thích ăn gì?","Hỏi sở thích"],["我喜欢吃海鲜。","Wǒ xǐ huan chī hǎi xiān.","Tôi thích ăn hải sản.","Trả lời"],["您喜欢什么运动？","Nín xǐ huan shén me yùn dòng?","Ngài thích môn thể thao gì?","Hỏi sở thích"],["我喜欢打羽毛球。","Wǒ xǐ huan dǎ yǔ máo qiú.","Tôi thích chơi cầu lông.","Trả lời"],["越南文化很有意思。","Yuè nán wén huà hěn yǒu yì si.","Văn hóa Việt Nam rất thú vị.","Khen ngợi"],["我觉得这个地方不错。","Wǒ jué de zhè ge dì fang bú cuò.","Tôi thấy nơi này ổn.","Nhận xét"],["您去过越南哪里？","Nín qù guò Yuè nán nǎ lǐ?","Ngài đã đến đâu ở Việt Nam?","Hỏi kinh nghiệm"]],
+hoiThoai:[{title:"Trò chuyện thời tiết – giao thông",lines:[["A (bạn)","王总，今天天气真热！","Wáng zǒng, jīn tiān tiān qì zhēn rè!","Anh Vương, hôm nay trời nóng thật!"],["B","是啊，三十八度。你们这边夏天都这么热吗？","Shì a, sān shí bā dù. Nǐ men zhè biān xià tiān dōu zhè me rè ma?","Đúng vậy, 38 độ. Mùa hè ở đây đều nóng thế này à?"],["A","对，不过海边比较凉快。您从机场过来方便吗？","Duì, bú guò hǎi biān bǐ jiào liáng kuai. Nín cóng jī chǎng guò lái fāng biàn ma?","Đúng, nhưng ven biển mát hơn. Ngài từ sân bay đến có thuận tiện không?"],["B","很方便，就是早上有点堵车。","Hěn fāng biàn, jiù shì zǎo shang yǒu diǎn dǔ chē.","Rất thuận tiện, chỉ là sáng hơi tắc đường."]]},{title:"Trò chuyện sở thích",lines:[["A","王总，您喜欢什么运动？","Wáng zǒng, nín xǐ huan shén me yùn dòng?","Anh Vương, anh thích môn thể thao gì?"],["B","我喜欢打羽毛球。你呢？","Wǒ xǐ huan dǎ yǔ máo qiú. Nǐ ne?","Tôi thích chơi cầu lông. Còn anh?"],["A","我也喜欢！周末我们可以一起打。","Wǒ yě xǐ huan! Zhōu mò wǒ men kě yǐ yì qǐ dǎ.","Tôi cũng thích! Cuối tuần chúng ta có thể chơi cùng."],["B","好啊，这边有羽毛球馆吗？","Hǎo a, zhè biān yǒu yǔ máo qiú guǎn ma?","Hay đấy, ở đây có sân cầu lông không?"],["A","有，离工厂不远。我帮您约。","Yǒu, lí gōng chǎng bù yuǎn. Wǒ bāng nín yuē.","Có, cách xưởng không xa. Tôi giúp anh đặt."]]}],
+baiTap:["Trò chuyện 3 phút về thời tiết hôm nay (không nhìn giấy).","Đóng vai: Giáo viên là khách mới đến, hỏi về giao thông, sở thích.","Nghe – trả lời: Giáo viên nói 5 câu về sở thích, bạn đáp lại tự nhiên."],
+baiVeNha:["Mỗi ngày trò chuyện 2 phút với đối tác về thời tiết/giao thông.","Viết 5 câu về sở thích của mình (chữ Hán + pinyin).","Tự đánh giá: Tôi duy trì được cuộc trò chuyện bao lâu? ___ phút"]
+};
+
+GT_DATA["2-2"] = {
+title:"Bài 6: Hẹn gặp – Đưa đón – Sắp xếp lịch",
+mucTieu:"Hẹn gặp, đổi lịch, xác nhận lại. Đưa đón khách (sân bay, khách sạn, xưởng). Sắp xếp lịch trình nhiều điểm.",
+tuVung:[["接","jiē","Đón"],["送","sòng","Đưa"],["到","dào","Đến"],["出发","chū fā","Xuất phát"],["路上","lù shang","Trên đường"],["酒店","jiǔ diàn","Khách sạn"],["安排","ān pái","Sắp xếp"],["改","gǎi","Đổi"],["确认","què rèn","Xác nhận"],["提前","tí qián","Sớm hơn"],["迟到","chí dào","Muộn"],["准时","zhǔn shí","Đúng giờ"],["行程","xíng chéng","Lịch trình"],["见面","jiàn miàn","Gặp mặt"]],
+mauCau:[["我去机场接您。","Wǒ qù jī chǎng jiē nín.","Tôi ra sân bay đón ngài.","Đón khách"],["您几点到？","Nín jǐ diǎn dào?","Ngài mấy giờ đến?","Hỏi giờ"],["我三点到，航班号是…","Wǒ sān diǎn dào, háng bān hào shì…","Tôi đến 3h, số hiệu chuyến là…","Trả lời"],["您到了告诉我。","Nín dào le gào su wǒ.","Ngài đến thì báo tôi.","Dặn dò"],["路上小心。","Lù shang xiǎo xīn.","Trên đường cẩn thận.","Quan tâm"],["我送您回酒店。","Wǒ sòng nín huí jiǔ diàn.","Tôi đưa ngài về khách sạn.","Đưa về"],["时间改到下午三点，可以吗？","Shí jiān gǎi dào xià wǔ sān diǎn, kě yǐ ma?","Đổi giờ sang 3h chiều, được không?","Đổi lịch"],["我确认一下，稍等。","Wǒ què rèn yí xià, shāo děng.","Tôi xác nhận chút, đợi nhé.","Xác nhận"],["我会准时到。","Wǒ huì zhǔn shí dào.","Tôi sẽ đến đúng giờ.","Cam kết"],["行程这样安排：先看工厂，再吃饭。","Xíng chéng zhè yàng ān pái: xiān kàn gōng chǎng, zài chī fàn.","Lịch trình thế này: xem xưởng trước, rồi ăn cơm.","Sắp lịch"],["我们提前半小时出发。","Wǒ men tí qián bàn xiǎo shí chū fā.","Chúng ta xuất phát sớm nửa tiếng.","Đi sớm"],["不好意思，路上堵车，我迟到了。","Bù hǎo yì si, lù shang dǔ chē, wǒ chí dào le.","Xin lỗi, tắc đường, tôi đến muộn.","Xin lỗi"]],
+hoiThoai:[{title:"Đón khách tại sân bay",lines:[["A (bạn)","王总，您几点到？我去机场接您。","Wáng zǒng, nín jǐ diǎn dào? Wǒ qù jī chǎng jiē nín.","Anh Vương, mấy giờ anh đến? Tôi ra sân bay đón."],["B","下午三点到，航班号是VN123。","Xià wǔ sān diǎn dào, háng bān hào shì VN123.","3h chiều đến, chuyến VN123."],["A","好的，我提前到。您到了告诉我。","Hǎo de, wǒ tí qián dào. Nín dào le gào su wǒ.","Được, tôi đến sớm. Anh đến thì báo tôi."],["B","好的，辛苦了。","Hǎo de, xīn kǔ le.","Được, vất vả rồi."]]},{title:"Đổi lịch hẹn",lines:[["A","王总，不好意思，明天上午我有个紧急会议。时间改到下午三点，可以吗？","Wáng zǒng, bù hǎo yì si, míng tiān shàng wǔ wǒ yǒu ge jǐn jí huì yì. Shí jiān gǎi dào xià wǔ sān diǎn, kě yǐ ma?","Anh Vương, xin lỗi, sáng mai tôi có cuộc họp gấp. Đổi sang 3h chiều được không?"],["B","没问题，下午三点见。","Méi wèn tí, xià wǔ sān diǎn jiàn.","Không vấn đề, 3h chiều gặp."],["A","谢谢理解，我会准时到。","Xiè xie lǐ jiě, wǒ huì zhǔn shí dào.","Cảm ơn đã thông cảm, tôi sẽ đến đúng giờ."]]}],
+baiTap:["Đóng vai đón khách: Giáo viên là khách, bạn hỏi giờ, số chuyến, hẹn đón.","Đổi lịch: Giáo viên đưa 3 tình huống đổi lịch, bạn xử lý.","Sắp lịch trình: Bạn tự sắp 1 lịch trình 3 điểm bằng tiếng Trung."],
+baiVeNha:["Viết 1 tin nhắn WeChat hẹn gặp đối tác (bằng tiếng Trung).","Thực hành đưa đón ít nhất 1 lần (nếu có cơ hội).","Tự đánh giá: Tôi xử lý đổi lịch tự tin chưa? ___"]
+};
+
+GT_DATA["2-3"] = {
+title:"Bài 7: Gọi điện – Tin nhắn – Xác nhận thông tin",
+mucTieu:"Gọi điện: mở đầu, để lại lời nhắn, kết thúc. Nhắn tin WeChat: văn bản, tin nhắn thoại. Xác nhận thông tin quan trọng.",
+tuVung:[["喂","wèi","Alô"],["请问","qǐng wèn","Xin hỏi"],["哪位","nǎ wèi","Vị nào"],["找","zhǎo","Tìm/gặp"],["稍等","shāo děng","Đợi chút"],["转告","zhuǎn gào","Chuyển lời"],["留言","liú yán","Lời nhắn"],["回电话","huí diàn huà","Gọi lại"],["收到","shōu dào","Nhận được"],["回复","huí fù","Trả lời"],["语音","yǔ yīn","Tin nhắn thoại"],["清楚","qīng chu","Rõ"],["重复","chóng fù","Nhắc lại"],["信号","xìn hào","Tín hiệu"]],
+mauCau:[["喂，您好！我是Phan Công Thắng。","Wèi, nín hǎo! Wǒ shì Phan Công Thắng.","Alô, chào anh! Tôi là Phan Công Thắng.","Mở đầu"],["请问您是哪位？","Qǐng wèn nín shì nǎ wèi?","Xin hỏi anh là ai?","Hỏi danh tính"],["我找王总。","Wǒ zhǎo Wáng zǒng.","Tôi tìm anh Vương.","Mục đích"],["请稍等，我叫他。","Qǐng shāo děng, wǒ jiào tā.","Đợi chút, tôi gọi anh ấy.","Giữ máy"],["他现在不在，您要留言吗？","Tā xiàn zài bú zài, nín yào liú yán ma?","Anh ấy không có ở đây, anh muốn nhắn gì không?","Lời nhắn"],["麻烦您转告他，明天上午九点开会。","Má fan nín zhuǎn gào tā, míng tiān shàng wǔ jiǔ diǎn kāi huì.","Nhờ anh chuyển lời, mai 9h sáng họp.","Chuyển lời"],["我稍后回电话。","Wǒ shāo hòu huí diàn huà.","Tôi sẽ gọi lại sau.","Hẹn gọi lại"],["收到，谢谢！","Shōu dào, xiè xie!","Đã nhận, cảm ơn!","Xác nhận WeChat"],["我确认一下：明天下午三点，在工厂，对吗？","Wǒ què rèn yí xià: míng tiān xià wǔ sān diǎn, zài gōng chǎng, duì ma?","Tôi xác nhận: mai 3h chiều, tại xưởng, đúng không?","Xác nhận"],["对，没错。","Duì, méi cuò.","Đúng, không sai.","Đáp"],["信号不好，请您重复一下。","Xìn hào bù hǎo, qǐng nín chóng fù yí xià.","Sóng yếu, nhờ anh nhắc lại.","Xử lý sự cố"],["方便发语音吗？","Fāng biàn fā yǔ yīn ma?","Anh gửi tin thoại được không?","WeChat"]],
+hoiThoai:[{title:"Gọi điện tìm người",lines:[["A (bạn)","喂，您好！我是BIDV的Phan Công Thắng。请问王总在吗？","Wèi, nín hǎo! Wǒ shì BIDV de Phan Công Thắng. Qǐng wèn Wáng zǒng zài ma?","Alô, chào anh! Tôi là Phan Công Thắng bên BIDV. Xin hỏi anh Vương có ở đó không?"],["B (thư ký)","请稍等。… 不好意思，王总现在不在。您要留言吗？","Qǐng shāo děng. … Bù hǎo yì si, Wáng zǒng xiàn zài bú zài. Nín yào liú yán ma?","Đợi chút. … Xin lỗi, anh Vương không có ở đây. Anh muốn nhắn gì không?"],["A","麻烦您转告他，明天上午九点开会。谢谢！","Má fan nín zhuǎn gào tā, míng tiān shàng wǔ jiǔ diǎn kāi huì. Xiè xie!","Nhờ anh chuyển lời, mai 9h sáng họp. Cảm ơn!"]]},{title:"Xác nhận qua WeChat",lines:[["A (tin nhắn thoại)","王总，我确认一下：明天下午三点，在工厂见面，对吗？","Wáng zǒng, wǒ què rèn yí xià: míng tiān xià wǔ sān diǎn, zài gōng chǎng jiàn miàn, duì ma?","Anh Vương, tôi xác nhận: mai 3h chiều, gặp tại xưởng, đúng không?"],["B (tin nhắn thoại)","对，没错。到时候见。","Duì, méi cuò. Dào shí hou jiàn.","Đúng, không sai. Đến lúc gặp."],["A","收到，谢谢！","Shōu dào, xiè xie!","Đã nhận, cảm ơn!"]]}],
+baiTap:["Gọi điện: Giáo viên đóng vai thư ký, bạn gọi tìm người, để lại lời nhắn.","Xác nhận thông tin: Giáo viên đọc 1 câu phức tạp, bạn xác nhận lại chính xác.","Nghe tin nhắn thoại: Giáo viên gửi 3 tin thoại, bạn nghe và trả lời."],
+baiVeNha:["Gọi điện thoại thật cho đối tác (dù chỉ 30 giây) bằng tiếng Trung.","Gửi 1 tin nhắn thoại WeChat xác nhận lịch.","Tự đánh giá: Tôi nghe tin thoại hiểu bao nhiêu %? ___"]
+};
+
+GT_DATA["2-4"] = {
+title:"Bài 8: Tiếp khách – Giới thiệu địa phương – Ẩm thực",
+mucTieu:"Tiếp khách chu đáo: mời ngồi, mời nước, giới thiệu. Giới thiệu KKT Vũng Áng. Mời cơm, giới thiệu món ăn, nâng ly.",
+tuVung:[["欢迎","huān yíng","Chào mừng"],["经济区","jīng jì qū","Khu kinh tế"],["投资","tóu zī","Đầu tư"],["政策","zhèng cè","Chính sách"],["优惠","yōu huì","Ưu đãi"],["港口","gǎng kǒu","Cảng"],["高速公路","gāo sù gōng lù","Cao tốc"],["海鲜","hǎi xiān","Hải sản"],["特色","tè sè","Đặc sắc"],["尝","cháng","Nếm/thử"],["干杯","gān bēi","Cạn ly"],["满意","mǎn yì","Hài lòng"],["合作","hé zuò","Hợp tác"],["招待","zhāo dài","Tiếp đãi"]],
+mauCau:[["欢迎来到Vũng Áng！","Huān yíng lái dào Vũng Áng!","Chào mừng đến Vũng Áng!","Đón khách"],["请坐，请喝茶。","Qǐng zuò, qǐng hē chá.","Mời ngồi, mời uống trà.","Tiếp khách"],["我给您介绍一下这里的情况。","Wǒ gěi nín jiè shào yí xià zhè lǐ de qíng kuàng.","Tôi giới thiệu cho ngài tình hình ở đây.","Giới thiệu"],["这是重点经济区，政策很优惠。","Zhè shì zhòng diǎn jīng jì qū, zhèng cè hěn yōu huì.","Đây là KKT trọng điểm, chính sách rất ưu đãi.","Giới thiệu KKT"],["附近有深水港和高速公路。","Fù jìn yǒu shēn shuǐ gǎng hé gāo sù gōng lù.","Gần đây có cảng nước sâu và cao tốc.","Hạ tầng"],["投资环境很好。","Tóu zī huán jìng hěn hǎo.","Môi trường đầu tư rất tốt.","Kết luận"],["晚上我请您吃饭。","Wǎn shang wǒ qǐng nín chī fàn.","Tối tôi mời ngài ăn cơm.","Mời cơm"],["这边海鲜很有特色，您尝一下。","Zhè biān hǎi xiān hěn yǒu tè sè, nín cháng yí xià.","Hải sản ở đây đặc sắc, ngài thử xem.","Giới thiệu món"],["请随便吃，别客气。","Qǐng suí biàn chī, bié kè qi.","Cứ tự nhiên ăn, đừng khách sáo.","Mời ăn"],["干杯！祝我们合作愉快！","Gān bēi! Zhù wǒ men hé zuò yú kuài!","Cạn ly! Chúc hợp tác vui vẻ!","Nâng ly"],["希望您满意。","Xī wàng nín mǎn yì.","Mong ngài hài lòng.","Kết thúc"],["谢谢您的招待！","Xiè xie nín de zhāo dài!","Cảm ơn ngài đã tiếp đãi!","Đáp lời"]],
+hoiThoai:[{title:"Tiếp khách tại xưởng",lines:[["A (bạn)","王总，欢迎来到Vũng Áng！请坐，请喝茶。","Wáng zǒng, huān yíng lái dào Vũng Áng! Qǐng zuò, qǐng hē chá.","Anh Vương, chào mừng đến Vũng Áng! Mời ngồi, mời uống trà."],["B","谢谢！这里环境不错。","Xiè xie! Zhè lǐ huán jìng bú cuò.","Cảm ơn! Môi trường ở đây tốt thật."],["A","是啊。我给您介绍一下：这是重点经济区，政策很优惠，附近有深水港和高速公路。","Shì a. Wǒ gěi nín jiè shào yí xià: zhè shì zhòng diǎn jīng jì qū, zhèng cè hěn yōu huì, fù jìn yǒu shēn shuǐ gǎng hé gāo sù gōng lù.","Đúng vậy. Tôi giới thiệu: đây là KKT trọng điểm, chính sách ưu đãi, gần có cảng nước sâu và cao tốc."],["B","听起来不错，投资环境很好。","Tīng qǐ lái bú cuò, tóu zī huán jìng hěn hǎo.","Nghe hay đấy, môi trường đầu tư tốt."]]},{title:"Mời cơm tối",lines:[["A","王总，晚上我请您吃饭。这边海鲜很有特色，您尝一下。","Wáng zǒng, wǎn shang wǒ qǐng nín chī fàn. Zhè biān hǎi xiān hěn yǒu tè sè, nín cháng yí xià.","Anh Vương, tối tôi mời anh ăn cơm. Hải sản ở đây đặc sắc lắm, anh thử nhé."],["B","太好了，谢谢！","Tài hǎo le, xiè xie!","Tốt quá, cảm ơn!"],["A","请随便吃，别客气。来，干杯！祝我们合作愉快！","Qǐng suí biàn chī, bié kè qi. Lái, gān bēi! Zhù wǒ men hé zuò yú kuài!","Cứ tự nhiên ăn, đừng khách sáo. Nào, cạn ly! Chúc hợp tác vui vẻ!"],["B","干杯！谢谢您的招待！","Gān bēi! Xiè xie nín de zhāo dài!","Cạn ly! Cảm ơn anh đã tiếp đãi!"]]}],
+baiTap:["Thuyết trình 3 phút giới thiệu KKT Vũng Áng (không nhìn giấy).","Đóng vai tiếp khách: Giáo viên là khách, bạn đón, mời ngồi, giới thiệu, mời cơm.","Mời cơm: Thực hành 5 câu mời ăn/uống tự nhiên."],
+baiVeNha:["Viết 1 đoạn giới thiệu KKT Vũng Áng (5–7 câu, chữ Hán + pinyin).","Thực hành mời cơm/nâng ly với đối tác thật.","Tự đánh giá: Tôi tự tin tiếp khách chưa? ___"]
+};
+
+GT_DATA["3-1"] = {
+title:"Bài 9: Bàn giao mặt bằng – Chìa khóa – Kiểm tra hạng mục",
+mucTieu:"Bàn giao mặt bằng, chìa khóa, bản vẽ. Kiểm tra từng hạng mục. Ghi nhận hiện trạng, lập biên bản bàn giao.",
+tuVung:[["交接","jiāo jiē","Bàn giao"],["钥匙","yào shi","Chìa khóa"],["面积","miàn jī","Diện tích"],["图纸","tú zhǐ","Bản vẽ"],["检查","jiǎn chá","Kiểm tra"],["项目","xiàng mù","Hạng mục"],["门","mén","Cửa"],["窗","chuāng","Cửa sổ"],["地面","dì miàn","Mặt sàn"],["墙","qiáng","Tường"],["完好","wán hǎo","Nguyên vẹn"],["损坏","sǔn huài","Hư hỏng"],["记录","jì lù","Ghi lại"],["签字","qiān zì","Ký tên"]],
+mauCau:[["今天我们把厂房交接一下。","Jīn tiān wǒ men bǎ chǎng fáng jiāo jiē yí xià.","Hôm nay chúng ta bàn giao nhà xưởng.","Mở đầu"],["这是钥匙，一共五把。","Zhè shì yào shi, yí gòng wǔ bǎ.","Đây là chìa khóa, tổng cộng 5 chiếc.","Bàn giao chìa"],["厂房面积是多少？","Chǎng fáng miàn jī shì duō shao?","Diện tích nhà xưởng là bao nhiêu?","Hỏi diện tích"],["一共两千平方米。","Yí gòng liǎng qiān píng fāng mǐ.","Tổng cộng 2000 m².","Trả lời"],["这是图纸，您看一下。","Zhè shì tú zhǐ, nín kàn yí xià.","Đây là bản vẽ, ngài xem qua.","Đưa bản vẽ"],["我们检查一下各个项目。","Wǒ men jiǎn chá yí xià gè gè xiàng mù.","Chúng ta kiểm tra từng hạng mục.","Kiểm tra"],["门和窗都完好。","Mén hé chuāng dōu wán hǎo.","Cửa và cửa sổ đều nguyên vẹn.","Ghi nhận"],["这里地面有点损坏。","Zhè lǐ dì miàn yǒu diǎn sǔn huài.","Mặt sàn chỗ này hơi hỏng.","Phát hiện lỗi"],["我记录一下。","Wǒ jì lù yí xià.","Tôi ghi lại.","Ghi nhận"],["这个问题什么时候能修好？","Zhè ge wèn tí shén me shí hou néng xiū hǎo?","Vấn đề này khi nào sửa xong?","Hỏi thời hạn"],["我们三天内修好。","Wǒ men sān tiān nèi xiū hǎo.","Chúng tôi sửa xong trong 3 ngày.","Cam kết"],["请签字确认。","Qǐng qiān zì què rèn.","Mời ký xác nhận.","Kết thúc"]],
+hoiThoai:[{title:"Bàn giao mặt bằng",lines:[["A (bạn)","王总，今天我们把厂房交接一下。这是钥匙，一共五把。","Wáng zǒng, jīn tiān wǒ men bǎ chǎng fáng jiāo jiē yí xià. Zhè shì yào shi, yí gòng wǔ bǎ.","Anh Vương, hôm nay chúng ta bàn giao nhà xưởng. Đây là chìa khóa, tổng 5 chiếc."],["B","好的，谢谢。厂房面积是多少？","Hǎo de, xiè xie. Chǎng fáng miàn jī shì duō shao?","Được, cảm ơn. Diện tích nhà xưởng là bao nhiêu?"],["A","一共两千平方米。这是图纸，您看一下。","Yí gòng liǎng qiān píng fāng mǐ. Zhè shì tú zhǐ, nín kàn yí xià.","Tổng 2000 m². Đây là bản vẽ, anh xem qua."],["B","好的。我们检查一下各个项目吧。","Hǎo de. Wǒ men jiǎn chá yí xià gè gè xiàng mù ba.","Được. Chúng ta kiểm tra từng hạng mục nhé."]]},{title:"Kiểm tra và ghi nhận lỗi",lines:[["A","门和窗都完好。地面这里有点损坏。","Mén hé chuāng dōu wán hǎo. Dì miàn zhè lǐ yǒu diǎn sǔn huài.","Cửa và cửa sổ đều nguyên vẹn. Mặt sàn chỗ này hơi hỏng."],["B","我看看。确实有点问题。","Wǒ kàn kan. Què shí yǒu diǎn wèn tí.","Để tôi xem. Đúng là có vấn đề."],["A","我记录一下。这个问题什么时候能修好？","Wǒ jì lù yí xià. Zhè ge wèn tí shén me shí hou néng xiū hǎo?","Tôi ghi lại. Vấn đề này khi nào sửa xong?"],["B","我们三天内修好，修好以后通知您。","Wǒ men sān tiān nèi xiū hǎo, xiū hǎo yǐ hòu tōng zhī nín.","Chúng tôi sửa xong trong 3 ngày, xong sẽ báo anh."]]}],
+baiTap:["Đóng vai bàn giao: Giáo viên là đối tác nhận xưởng, bạn bàn giao chìa khóa, bản vẽ, kiểm tra 5 hạng mục.","Phát hiện lỗi: Giáo viên chỉ 3 điểm lỗi, bạn ghi nhận và hỏi thời hạn sửa.","Nghe – ghi: Giáo viên đọc 5 câu mô tả hiện trạng, bạn ghi lại đúng/sai."],
+baiVeNha:["Viết 1 biên bản bàn giao ngắn (5–7 dòng, chữ Hán + pinyin).","Thực hành bàn giao thật với đối tác (nếu có cơ hội).","Tự đánh giá: Tôi mô tả được bao nhiêu hạng mục? ___"]
+};
+
+GT_DATA["3-2"] = {
+title:"Bài 10: Điện nước – PCCC – An toàn – Quy định ra vào",
+mucTieu:"Trao đổi về hệ thống điện, nước, PCCC. Giải thích quy định ra vào, an toàn lao động. Xử lý tình huống mất điện, mất nước, sự cố PCCC.",
+tuVung:[["电","diàn","Điện"],["电源","diàn yuán","Nguồn điện"],["水压","shuǐ yā","Áp lực nước"],["消防","xiāo fáng","PCCC"],["设备","shè bèi","Thiết bị"],["灭火器","miè huǒ qì","Bình chữa cháy"],["安全","ān quán","An toàn"],["规定","guī dìng","Quy định"],["进出","jìn chū","Ra vào"],["登记","dēng jì","Đăng ký"],["安全帽","ān quán mào","Mũ bảo hộ"],["停电","tíng diàn","Mất điện"],["维修","wéi xiū","Bảo trì/sửa"]],
+mauCau:[["电源在哪里？","Diàn yuán zài nǎ lǐ?","Nguồn điện ở đâu?","Hỏi vị trí"],["电源在那边，总开关在这里。","Diàn yuán zài nà biān, zǒng kāi guān zài zhè lǐ.","Nguồn ở kia, công tắc tổng ở đây.","Chỉ vị trí"],["水压够吗？","Shuǐ yā gòu ma?","Áp lực nước đủ không?","Kiểm tra"],["水压不太够，需要加压。","Shuǐ yā bú tài gòu, xū yào jiā yā.","Áp lực nước hơi thiếu, cần tăng áp.","Trả lời"],["消防设备齐全吗？","Xiāo fáng shè bèi qí quán ma?","Thiết bị PCCC đầy đủ không?","Kiểm tra PCCC"],["灭火器在门口，一共十个。","Miè huǒ qì zài mén kǒu, yí gòng shí ge.","Bình chữa cháy ở cửa, tổng 10 cái.","Trả lời"],["进出需要登记。","Jìn chū xū yào dēng jì.","Ra vào cần đăng ký.","Quy định"],["进车间必须戴安全帽。","Jìn chē jiān bì xū dài ān quán mào.","Vào xưởng phải đội mũ bảo hộ.","An toàn"],["明天上午停电，线路维修。","Míng tiān shàng wǔ tíng diàn, xiàn lù wéi xiū.","Mai sáng mất điện, sửa đường dây.","Thông báo"],["停电多长时间？","Tíng diàn duō cháng shí jiān?","Mất điện bao lâu?","Hỏi"],["大概四个小时。","Dà gài sì ge xiǎo shí.","Khoảng 4 tiếng.","Trả lời"],["请注意安全。","Qǐng zhù yì ān quán.","Chú ý an toàn.","Nhắc nhở"]],
+hoiThoai:[{title:"Kiểm tra điện nước – PCCC",lines:[["A (bạn)","王总，我带您看一下电源和水。电源在那边，总开关在这里。","Wáng zǒng, wǒ dài nín kàn yí xià diàn yuán hé shuǐ. Diàn yuán zài nà biān, zǒng kāi guān zài zhè lǐ.","Anh Vương, tôi dẫn anh xem điện và nước. Nguồn điện ở kia, công tắc tổng ở đây."],["B","好的。水压够吗？","Hǎo de. Shuǐ yā gòu ma?","Được. Áp lực nước đủ không?"],["A","水压不太够，需要加压。消防设备齐全，灭火器在门口，一共十个。","Shuǐ yā bú tài gòu, xū yào jiā yā. Xiāo fáng shè bèi qí quán, miè huǒ qì zài mén kǒu, yí gòng shí ge.","Áp lực nước hơi thiếu, cần tăng áp. Thiết bị PCCC đầy đủ, bình chữa cháy ở cửa, tổng 10 cái."]]},{title:"Thông báo quy định và sự cố",lines:[["A","王总，进车间必须戴安全帽，进出需要登记。","Wáng zǒng, jìn chē jiān bì xū dài ān quán mào, jìn chū xū yào dēng jì.","Anh Vương, vào xưởng phải đội mũ bảo hộ, ra vào cần đăng ký."],["B","好的，我通知工人。","Hǎo de, wǒ tōng zhī gōng rén.","Được, tôi sẽ thông báo công nhân."],["A","另外，明天上午停电，线路维修，大概四个小时。","Lìng wài, míng tiān shàng wǔ tíng diàn, xiàn lù wéi xiū, dà gài sì ge xiǎo shí.","Ngoài ra, mai sáng mất điện, sửa đường dây, khoảng 4 tiếng."],["B","知道了，谢谢提醒。","Zhī dào le, xiè xie tí xǐng.","Biết rồi, cảm ơn đã nhắc."]]}],
+baiTap:["Dẫn khách tham quan: Giáo viên là đối tác, bạn dẫn đi kiểm tra điện, nước, PCCC, giải thích quy định.","Xử lý sự cố: Giáo viên đưa 3 tình huống, bạn phản xạ thông báo.","Nghe – trả lời: Giáo viên nói 5 câu về quy định, bạn xác nhận lại."],
+baiVeNha:["Viết 1 thông báo ngắn về lịch mất điện.","Thực hành giải thích quy định an toàn cho đối tác.","Tự đánh giá: Tôi giải thích được bao nhiêu quy định? ___"]
+};
+
+GT_DATA["3-3"] = {
+title:"Bài 11: Sửa chữa – Thời hạn – Xác nhận thay đổi",
+mucTieu:"Thông báo sửa chữa, thương lượng thời hạn. Xác nhận thay đổi. Theo dõi tiến độ sửa chữa.",
+tuVung:[["修理","xiū lǐ","Sửa chữa"],["工人","gōng rén","Công nhân"],["材料","cái liào","Vật liệu"],["完成","wán chéng","Hoàn thành"],["进度","jìn dù","Tiến độ"],["延期","yán qī","Gia hạn/hoãn"],["变更","biàn gēng","Thay đổi"],["方案","fāng àn","Phương án"],["同意","tóng yì","Đồng ý"],["不同意","bù tóng yì","Không đồng ý"],["商量","shāng liang","Bàn bạc"],["尽快","jǐn kuài","Sớm nhất"]],
+mauCau:[["这里需要修理。","Zhè lǐ xū yào xiū lǐ.","Chỗ này cần sửa.","Thông báo"],["工人明天上午来。","Gōng rén míng tiān shàng wǔ lái.","Công nhân mai sáng đến.","Thông báo lịch"],["材料到了吗？","Cái liào dào le ma?","Vật liệu đến chưa?","Hỏi tiến độ"],["材料后天到。","Cái liào hòu tiān dào.","Vật liệu ngày kia đến.","Trả lời"],["什么时候能完成？","Shén me shí hou néng wán chéng?","Khi nào hoàn thành?","Hỏi thời hạn"],["大概五天，可能延期两天。","Dà gài wǔ tiān, kě néng yán qī liǎng tiān.","Khoảng 5 ngày, có thể hoãn 2 ngày.","Trả lời"],["能提前吗？我们很急。","Néng tí qián ma? Wǒ men hěn jí.","Có thể sớm hơn không? Chúng tôi gấp.","Thương lượng"],["我尽量安排。","Wǒ jǐn liàng ān pái.","Tôi cố gắng sắp xếp.","Cam kết"],["设计有变更，方案发您确认。","Shè jì yǒu biàn gēng, fāng àn fā nín què rèn.","Thiết kế có thay đổi, phương án gửi anh xác nhận.","Thay đổi"],["我确认一下，稍后回复。","Wǒ què rèn yí xià, shāo hòu huí fù.","Tôi xác nhận chút, lát trả lời.","Xác nhận"],["这个变更我同意。","Zhè ge biàn gēng wǒ tóng yì.","Thay đổi này tôi đồng ý.","Đồng ý"],["请尽快处理，谢谢！","Qǐng jǐn kuài chǔ lǐ, xiè xie!","Nhờ xử lý sớm, cảm ơn!","Thúc giục"]],
+hoiThoai:[{title:"Thông báo sửa chữa và thời hạn",lines:[["A (bạn)","王总，地面这里需要修理。工人明天上午来。","Wáng zǒng, dì miàn zhè lǐ xū yào xiū lǐ. Gōng rén míng tiān shàng wǔ lái.","Anh Vương, mặt sàn chỗ này cần sửa. Công nhân mai sáng đến."],["B","材料到了吗？什么时候能完成？","Cái liào dào le ma? Shén me shí hou néng wán chéng?","Vật liệu đến chưa? Khi nào xong?"],["A","材料后天到。大概五天，可能延期两天。","Cái liào hòu tiān dào. Dà gài wǔ tiān, kě néng yán qī liǎng tiān.","Vật liệu ngày kia đến. Khoảng 5 ngày, có thể hoãn 2 ngày."],["B","能提前吗？我们很急。","Néng tí qián ma? Wǒ men hěn jí.","Có thể sớm hơn không? Chúng tôi gấp."],["A","我尽量安排。","Wǒ jǐn liàng ān pái.","Tôi cố gắng sắp xếp."]]},{title:"Xác nhận thay đổi thiết kế",lines:[["A","王总，设计有变更，方案发您确认。","Wáng zǒng, shè jì yǒu biàn gēng, fāng àn fā nín què rèn.","Anh Vương, thiết kế có thay đổi, phương án gửi anh xác nhận."],["B","我看看。… 这个变更我同意，那个需要商量一下。","Wǒ kàn kan. … Zhè ge biàn gēng wǒ tóng yì, nà ge xū yào shāng liang yí xià.","Để tôi xem. … Thay đổi này tôi đồng ý, cái kia cần bàn thêm."],["A","好的，我们明天商量。请尽快确认，谢谢！","Hǎo de, wǒ men míng tiān shāng liang. Qǐng jǐn kuài què rèn, xiè xie!","Được, mai chúng ta bàn. Nhờ anh xác nhận sớm, cảm ơn!"]]}],
+baiTap:["Thương lượng thời hạn: Giáo viên đưa 3 tình huống gấp, bạn thương lượng rút ngắn.","Xác nhận thay đổi: Giáo viên gửi 1 thay đổi, bạn đồng ý/từ chối lịch sự.","Theo dõi tiến độ: Gọi điện hỏi tiến độ sửa chữa, ghi lại câu trả lời."],
+baiVeNha:["Viết 1 tin nhắn WeChat thúc tiến độ sửa chữa.","Thực hành xác nhận 1 thay đổi thật (nếu có).","Tự đánh giá: Tôi thương lượng thời hạn tự tin chưa? ___"]
+};
+
+GT_DATA["3-4"] = {
+title:"Bài 12: Máy móc – Lắp đặt – Chạy thử – Xử lý phát sinh",
+mucTieu:"Trao đổi về vận chuyển, lắp đặt máy móc. Chạy thử, kiểm tra vận hành. Xử lý phát sinh.",
+tuVung:[["机器","jī qì","Máy móc"],["运输","yùn shū","Vận chuyển"],["安装","ān zhuāng","Lắp đặt"],["调试","tiáo shì","Chạy thử/hiệu chỉnh"],["试运行","shì yùn xíng","Chạy thử"],["正常","zhèng cháng","Bình thường"],["故障","gù zhàng","Sự cố"],["零件","líng jiàn","Phụ tùng"],["技术员","jì shù yuán","Kỹ thuật viên"],["说明书","shuō míng shū","Hướng dẫn sử dụng"],["操作","cāo zuò","Vận hành"],["培训","péi xùn","Đào tạo"],["解决","jiě jué","Giải quyết"]],
+mauCau:[["机器什么时候到？","Jī qì shén me shí hou dào?","Máy khi nào đến?","Hỏi"],["运输需要三天，周五到。","Yùn shū xū yào sān tiān, zhōu wǔ dào.","Vận chuyển 3 ngày, thứ Sáu đến.","Trả lời"],["安装工人来了吗？","Ān zhuāng gōng rén lái le ma?","Công nhân lắp đặt đến chưa?","Hỏi"],["来了，正在安装。","Lái le, zhèng zài ān zhuāng.","Đến rồi, đang lắp.","Trả lời"],["我们调试一下。","Wǒ men tiáo shì yí xià.","Chúng ta chạy thử.","Đề xuất"],["试运行三天，看看是否正常。","Shì yùn xíng sān tiān, kàn kan shì fǒu zhèng cháng.","Chạy thử 3 ngày, xem có bình thường không.","Kế hoạch"],["运行正常，没问题。","Yùn xíng zhèng cháng, méi wèn tí.","Vận hành bình thường, không vấn đề.","Kết quả"],["有一个故障，缺一个零件。","Yǒu yí ge gù zhàng, quē yí ge líng jiàn.","Có sự cố, thiếu 1 phụ tùng.","Phát sinh"],["零件什么时候能到？","Líng jiàn shén me shí hou néng dào?","Phụ tùng khi nào đến?","Hỏi"],["技术员明天来，两天内解决。","Jì shù yuán míng tiān lái, liǎng tiān nèi jiě jué.","Kỹ thuật viên mai đến, giải quyết trong 2 ngày.","Cam kết"],["请培训一下我们的工人。","Qǐng péi xùn yí xià wǒ men de gōng rén.","Nhờ đào tạo công nhân chúng tôi.","Yêu cầu"],["没问题，这是说明书。","Méi wèn tí, zhè shì shuō míng shū.","Không vấn đề, đây là hướng dẫn.","Đáp"]],
+hoiThoai:[{title:"Lắp đặt và chạy thử máy",lines:[["A (bạn)","王总，机器周五到，安装工人也来了。","Wáng zǒng, jī qì zhōu wǔ dào, ān zhuāng gōng rén yě lái le.","Anh Vương, máy thứ Sáu đến, công nhân lắp đặt cũng đến rồi."],["B","好的。安装以后我们调试一下。","Hǎo de. Ān zhuāng yǐ hòu wǒ men tiáo shì yí xià.","Được. Sau khi lắp chúng ta chạy thử."],["A","对，试运行三天，看看是否正常。","Duì, shì yùn xíng sān tiān, kàn kan shì fǒu zhèng cháng.","Đúng, chạy thử 3 ngày, xem có bình thường không."],["B","好的，有问题及时告诉我。","Hǎo de, yǒu wèn tí jí shí gào su wǒ.","Được, có vấn đề báo tôi ngay."]]},{title:"Xử lý phát sinh",lines:[["A","王总，有一个故障，缺一个零件。","Wáng zǒng, yǒu yí ge gù zhàng, quē yí ge líng jiàn.","Anh Vương, có sự cố, thiếu 1 phụ tùng."],["B","严重吗？零件什么时候能到？","Yán zhòng ma? Líng jiàn shén me shí hou néng dào?","Nghiêm trọng không? Phụ tùng khi nào đến?"],["A","不严重。技术员明天来，两天内解决。","Bù yán zhòng. Jì shù yuán míng tiān lái, liǎng tiān nèi jiě jué.","Không nghiêm trọng. Kỹ thuật viên mai đến, giải quyết trong 2 ngày."],["B","好的。另外，请培训一下我们的工人。","Hǎo de. Lìng wài, qǐng péi xùn yí xià wǒ men de gōng rén.","Được. Ngoài ra, nhờ đào tạo công nhân chúng tôi."],["A","没问题，这是说明书。","Méi wèn tí, zhè shì shuō míng shū.","Không vấn đề, đây là hướng dẫn."]]}],
+baiTap:["Đóng vai lắp đặt: Giáo viên là đối tác, bạn thông báo lịch máy đến, lắp đặt, chạy thử.","Xử lý phát sinh: Giáo viên đưa 3 sự cố, bạn xử lý.","Nghe – ghi: Giáo viên đọc 5 câu về tiến độ, bạn ghi lại mốc thời gian."],
+baiVeNha:["Viết 1 tin nhắn thông báo lịch lắp đặt máy.","Thực hành trao đổi với kỹ thuật viên/đối tác về vận hành.","Tự đánh giá: Tôi xử lý phát sinh tự tin chưa? ___"]
+};
+
+GT_DATA["4-1"] = {
+title:"Bài 13: Nguyên liệu – Khuôn mẫu – Lắp đặt – Chạy thử",
+mucTieu:"Trao đổi về nguyên liệu nhựa. Nói về khuôn mẫu: lắp đặt, căn chỉnh, chạy thử. Đánh giá kết quả chạy thử.",
+tuVung:[["原料","yuán liào","Nguyên liệu"],["塑料","sù liào","Nhựa"],["颗粒","kē lì","Hạt (nhựa)"],["模具","mó jù","Khuôn mẫu"],["调整","tiáo zhěng","Căn chỉnh"],["试模","shì mó","Chạy thử khuôn"],["样品","yàng pǐn","Mẫu"],["尺寸","chǐ cùn","Kích thước"],["合格","hé gé","Đạt chuẩn"],["不合格","bù hé gé","Không đạt"],["修改","xiū gǎi","Sửa đổi"],["数量","shù liàng","Số lượng"],["吨","dūn","Tấn"],["公斤","gōng jīn","Kg"]],
+mauCau:[["原料什么时候到？","Yuán liào shén me shí hou dào?","Nguyên liệu khi nào đến?","Hỏi"],["原料周五到，一共两吨。","Yuán liào zhōu wǔ dào, yí gòng liǎng dūn.","Nguyên liệu thứ Sáu đến, tổng 2 tấn.","Trả lời"],["是什么塑料？","Shì shén me sù liào?","Là nhựa gì?","Hỏi loại"],["是ABS塑料颗粒。","Shì ABS sù liào kē lì.","Là hạt nhựa ABS.","Trả lời"],["模具今天安装，明天试模。","Mó jù jīn tiān ān zhuāng, míng tiān shì mó.","Khuôn hôm nay lắp, mai chạy thử.","Lịch"],["安装好了，需要调整一下。","Ān zhuāng hǎo le, xū yào tiáo zhěng yí xià.","Lắp xong rồi, cần căn chỉnh chút.","Báo cáo"],["试模结果怎么样？","Shì mó jié guǒ zěn me yàng?","Kết quả chạy thử thế nào?","Hỏi"],["尺寸不对，需要修改。","Chǐ cùn bú duì, xū yào xiū gǎi.","Kích thước sai, cần sửa.","Báo lỗi"],["这个样品合格吗？","Zhè ge yàng pǐn hé gé ma?","Mẫu này đạt không?","Hỏi"],["合格，没问题。","Hé gé, méi wèn tí.","Đạt, không vấn đề.","Trả lời"],["不合格，需要重新试模。","Bù hé gé, xū yào chóng xīn shì mó.","Không đạt, cần chạy thử lại.","Báo lỗi"],["修改以后什么时候能好？","Xiū gǎi yǐ hòu shén me shí hou néng hǎo?","Sau khi sửa khi nào xong?","Hỏi thời hạn"]],
+hoiThoai:[{title:"Nguyên liệu và lắp khuôn",lines:[["A (bạn)","王总，原料周五到，一共两吨ABS塑料颗粒。","Wáng zǒng, yuán liào zhōu wǔ dào, yí gòng liǎng dūn ABS sù liào kē lì.","Anh Vương, nguyên liệu thứ Sáu đến, tổng 2 tấn hạt nhựa ABS."],["B","好的。模具什么时候安装？","Hǎo de. Mó jù shén me shí hou ān zhuāng?","Được. Khuôn khi nào lắp?"],["A","今天安装，明天试模。","Jīn tiān ān zhuāng, míng tiān shì mó.","Hôm nay lắp, mai chạy thử."],["B","好的，试模结果告诉我。","Hǎo de, shì mó jié guǒ gào su wǒ.","Được, kết quả chạy thử báo tôi."]]},{title:"Báo cáo kết quả chạy thử",lines:[["A","王总，试模结果出来了。尺寸不对，需要修改。","Wáng zǒng, shì mó jié guǒ chū lái le. Chǐ cùn bú duì, xū yào xiū gǎi.","Anh Vương, có kết quả chạy thử rồi. Kích thước sai, cần sửa."],["B","差多少？严重吗？","Chà duō shao? Yán zhòng ma?","Lệch bao nhiêu? Nghiêm trọng không?"],["A","差0.5毫米，不太严重。修改以后三天能好。","Chà líng diǎn wǔ háo mǐ, bú tài yán zhòng. Xiū gǎi yǐ hòu sān tiān néng hǎo.","Lệch 0.5mm, không nghiêm trọng lắm. Sau khi sửa 3 ngày xong."],["B","好的，尽快修改，修改后重新试模。","Hǎo de, jǐn kuài xiū gǎi, xiū gǎi hòu chóng xīn shì mó.","Được, sửa sớm, sửa xong chạy thử lại."]]}],
+baiTap:["Đặt hàng nguyên liệu: Giáo viên là nhà cung cấp, bạn hỏi loại, số lượng, thời gian giao.","Báo cáo chạy thử: Giáo viên đưa 3 kết quả, bạn báo cáo và đề xuất.","Nghe số liệu: Giáo viên đọc 5 con số, bạn ghi lại."],
+baiVeNha:["Viết 1 tin nhắn đặt nguyên liệu (chữ Hán + pinyin).","Ghi lại 5 thuật ngữ chuyên ngành mới học.","Tự đánh giá: Tôi mô tả được kết quả chạy thử chưa? ___"]
+};
+
+GT_DATA["4-2"] = {
+title:"Bài 14: Tiến độ sản xuất – Dây chuyền – Ca làm việc",
+mucTieu:"Hỏi và báo cáo tiến độ sản xuất. Trao đổi về dây chuyền, công suất, ca làm việc. Điều chỉnh kế hoạch khi có thay đổi.",
+tuVung:[["生产","shēng chǎn","Sản xuất"],["计划","jì huà","Kế hoạch"],["按时","àn shí","Đúng hạn"],["产量","chǎn liàng","Sản lượng"],["产能","chǎn néng","Công suất"],["生产线","shēng chǎn xiàn","Dây chuyền"],["运转","yùn zhuǎn","Vận hành"],["班","bān","Ca"],["加班","jiā bān","Tăng ca"],["效率","xiào lǜ","Hiệu suất"]],
+mauCau:[["生产进度怎么样？","Shēng chǎn jìn dù zěn me yàng?","Tiến độ sản xuất thế nào?","Hỏi"],["进度正常，能按时完成。","Jìn dù zhèng cháng, néng àn shí wán chéng.","Tiến độ bình thường, sẽ xong đúng hạn.","Trả lời"],["每天产量多少？","Měi tiān chǎn liàng duō shao?","Sản lượng mỗi ngày bao nhiêu?","Hỏi"],["每天两千件。","Měi tiān liǎng qiān jiàn.","Mỗi ngày 2000 sản phẩm.","Trả lời"],["有几条生产线？","Yǒu jǐ tiáo shēng chǎn xiàn?","Có mấy dây chuyền?","Hỏi"],["两条生产线，二十四小时运转。","Liǎng tiáo shēng chǎn xiàn, èr shí sì xiǎo shí yùn zhuǎn.","2 dây chuyền, chạy 24h.","Trả lời"],["几个班？","Jǐ ge bān?","Mấy ca?","Hỏi"],["三个班，每班八小时。","Sān ge bān, měi bān bā xiǎo shí.","3 ca, mỗi ca 8 tiếng.","Trả lời"],["需要加班吗？","Xū yào jiā bān ma?","Có cần tăng ca không?","Hỏi"],["这个月需要加班，赶订单。","Zhè ge yuè xū yào jiā bān, gǎn dìng dān.","Tháng này cần tăng ca, chạy đơn.","Trả lời"],["产能够吗？","Chǎn néng gòu ma?","Công suất đủ không?","Hỏi"],["产能不太够，需要调整计划。","Chǎn néng bú tài gòu, xū yào tiáo zhěng jì huà.","Công suất hơi thiếu, cần điều chỉnh kế hoạch.","Trả lời"]],
+hoiThoai:[{title:"Báo cáo tiến độ",lines:[["A (bạn)","王总，生产进度正常，能按时完成。","Wáng zǒng, shēng chǎn jìn dù zhèng cháng, néng àn shí wán chéng.","Anh Vương, tiến độ sản xuất bình thường, sẽ xong đúng hạn."],["B","每天产量多少？","Měi tiān chǎn liàng duō shao?","Sản lượng mỗi ngày bao nhiêu?"],["A","每天两千件。两条生产线，二十四小时运转，三个班。","Měi tiān liǎng qiān jiàn. Liǎng tiáo shēng chǎn xiàn, èr shí sì xiǎo shí yùn zhuǎn, sān ge bān.","Mỗi ngày 2000 sản phẩm. 2 dây chuyền, chạy 24h, 3 ca."],["B","好的，效率不错。","Hǎo de, xiào lǜ bú cuò.","Được, hiệu suất tốt."]]},{title:"Điều chỉnh kế hoạch",lines:[["A","王总，这个月订单多，产能不太够，需要加班。","Wáng zǒng, zhè ge yuè dìng dān duō, chǎn néng bú tài gòu, xū yào jiā bān.","Anh Vương, tháng này đơn nhiều, công suất hơi thiếu, cần tăng ca."],["B","可以，加班安排几个班？","Kě yǐ, jiā bān ān pái jǐ ge bān?","Được, tăng ca mấy ca?"],["A","每天多加一个班，四小时。","Měi tiān duō jiā yí ge bān, sì xiǎo shí.","Mỗi ngày thêm 1 ca, 4 tiếng."],["B","好的，注意工人休息。","Hǎo de, zhù yì gōng rén xiū xi.","Được, chú ý để công nhân nghỉ ngơi."]]}],
+baiTap:["Báo cáo tiến độ: Giáo viên hỏi 5 câu về sản xuất, bạn trả lời bằng số liệu.","Điều chỉnh kế hoạch: Giáo viên đưa 3 tình huống, bạn đề xuất điều chỉnh.","Nghe số liệu: Giáo viên đọc 5 câu về sản lượng/ca, bạn ghi lại."],
+baiVeNha:["Viết 1 báo cáo tiến độ ngắn (5 câu).","Thực hành hỏi tiến độ với quản đốc/xưởng trưởng.","Tự đánh giá: Tôi nói được các con số sản xuất chưa? ___"]
+};
+
+GT_DATA["4-3"] = {
+title:"Bài 15: Chất lượng – Lỗi sản phẩm – Hàng mẫu",
+mucTieu:"Đánh giá chất lượng sản phẩm. Mô tả lỗi. Trao đổi về hàng mẫu, tiêu chuẩn, tỷ lệ lỗi.",
+tuVung:[["质量","zhì liàng","Chất lượng"],["合格率","hé gé lǜ","Tỷ lệ đạt"],["不良率","bù liáng lǜ","Tỷ lệ lỗi"],["缺陷","quē xiàn","Khuyết điểm"],["裂缝","liè fèng","Nứt"],["变形","biàn xíng","Biến dạng"],["毛边","máo biān","Bavia"],["缺料","quē liào","Thiếu liệu"],["颜色","yán sè","Màu"],["标准","biāo zhǔn","Tiêu chuẩn"],["检验","jiǎn yàn","Kiểm tra"],["批次","pī cì","Lô"],["退货","tuì huò","Trả hàng"],["改进","gǎi jìn","Cải tiến"]],
+mauCau:[["这批质量怎么样？","Zhè pī zhì liàng zěn me yàng?","Chất lượng lô này thế nào?","Hỏi"],["合格率95%，不良率5%。","Hé gé lǜ jiǔ shí wǔ, bù liáng lǜ bǎi fēn zhī wǔ.","Tỷ lệ đạt 95%, lỗi 5%.","Trả lời"],["不良率太高了，需要改进。","Bù liáng lǜ tài gāo le, xū yào gǎi jìn.","Tỷ lệ lỗi cao quá, cần cải tiến.","Nhận xét"],["有什么缺陷？","Yǒu shén me quē xiàn?","Có khuyết điểm gì?","Hỏi"],["这里有裂缝，那里有毛边。","Zhè lǐ yǒu liè fèng, nà lǐ yǒu máo biān.","Chỗ này nứt, chỗ kia bavia.","Mô tả"],["产品变形了，颜色也不对。","Chǎn pǐn biàn xíng le, yán sè yě bú duì.","Sản phẩm biến dạng, màu cũng sai.","Mô tả"],["符合标准吗？","Fú hé biāo zhǔn ma?","Có đúng tiêu chuẩn không?","Hỏi"],["不符合标准，需要退货。","Bù fú hé biāo zhǔn, xū yào tuì huò.","Không đúng tiêu chuẩn, cần trả hàng.","Kết luận"],["请提供样品确认。","Qǐng tí gōng yàng pǐn què rèn.","Nhờ cung cấp mẫu xác nhận.","Yêu cầu"],["样品明天给您。","Yàng pǐn míng tiān gěi nín.","Mẫu mai gửi anh.","Trả lời"],["这批需要全检。","Zhè pī xū yào quán jiǎn.","Lô này cần kiểm tra toàn bộ.","Yêu cầu"],["我们马上处理。","Wǒ men mǎ shàng chǔ lǐ.","Chúng tôi xử lý ngay.","Cam kết"]],
+hoiThoai:[{title:"Đánh giá chất lượng lô hàng",lines:[["A (bạn)","王总，这批质量有点问题。合格率95%，不良率5%。","Wáng zǒng, zhè pī zhì liàng yǒu diǎn wèn tí. Hé gé lǜ jiǔ shí wǔ, bù liáng lǜ bǎi fēn zhī wǔ.","Anh Vương, chất lượng lô này có vấn đề. Tỷ lệ đạt 95%, lỗi 5%."],["B","不良率太高了。有什么缺陷？","Bù liáng lǜ tài gāo le. Yǒu shén me quē xiàn?","Tỷ lệ lỗi cao quá. Có khuyết điểm gì?"],["A","这里有裂缝，那里有毛边，还有几个变形。","Zhè lǐ yǒu liè fèng, nà lǐ yǒu máo biān, hái yǒu jǐ ge biàn xíng.","Chỗ này nứt, chỗ kia bavia, còn vài cái biến dạng."],["B","不符合标准，需要改进。这批先全检。","Bù fú hé biāo zhǔn, xū yào gǎi jìn. Zhè pī xiān quán jiǎn.","Không đúng tiêu chuẩn, cần cải tiến. Lô này kiểm tra toàn bộ trước."]]},{title:"Xác nhận hàng mẫu",lines:[["A","王总，这是新样品，请您确认。","Wáng zǒng, zhè shì xīn yàng pǐn, qǐng nín què rèn.","Anh Vương, đây là mẫu mới, nhờ anh xác nhận."],["B","我看看。… 颜色可以，尺寸也对。符合标准。","Wǒ kàn kan. … Yán sè kě yǐ, chǐ cùn yě duì. Fú hé biāo zhǔn.","Để tôi xem. … Màu được, kích thước đúng. Đạt tiêu chuẩn."],["A","好的，那这批按这个样品生产。","Hǎo de, nà zhè pī àn zhè ge yàng pǐn shēng chǎn.","Được, vậy lô này sản xuất theo mẫu này."],["B","对，请保持质量稳定。","Duì, qǐng bǎo chí zhì liàng wěn dìng.","Đúng, nhờ giữ chất lượng ổn định."]]}],
+baiTap:["Mô tả lỗi: Giáo viên đưa ảnh/sản phẩm lỗi, bạn mô tả bằng tiếng Trung.","Đàm phán chất lượng: Giáo viên là khách khó tính, bạn giải thích và đề xuất cải tiến.","Nghe – phân loại: Giáo viên đọc 5 mô tả lỗi, bạn phân loại."],
+baiVeNha:["Viết 1 báo cáo lỗi ngắn (5 câu).","Học thuộc 10 thuật ngữ lỗi sản phẩm.","Tự đánh giá: Tôi mô tả được bao nhiêu loại lỗi? ___"]
+};
+
+GT_DATA["4-4"] = {
+title:"Bài 16: Kho bãi – Giao nhận – Xử lý sự cố",
+mucTieu:"Quản lý kho bãi, vị trí lưu hàng. Giao nhận hàng hóa, kiểm đếm số lượng. Xử lý sự cố.",
+tuVung:[["仓库","cāng kù","Kho"],["库存","kù cún","Tồn kho"],["货物","huò wù","Hàng hóa"],["区域","qū yù","Khu vực"],["清点","qīng diǎn","Kiểm đếm"],["单子","dān zi","Phiếu/đơn"],["签收","qiān shōu","Ký nhận"],["发货","fā huò","Gửi hàng"],["到货","dào huò","Hàng đến"],["缺","quē","Thiếu"],["错","cuò","Sai"],["赔偿","péi cháng","Bồi thường"]],
+mauCau:[["货放在哪里？","Huò fàng zài nǎ lǐ?","Hàng để ở đâu?","Hỏi"],["放在仓库A区。","Fàng zài cāng kù A qū.","Để ở kho khu A.","Trả lời"],["库存还有多少？","Kù cún hái yǒu duō shao?","Tồn kho còn bao nhiêu?","Hỏi"],["库存还有五百箱。","Kù cún hái yǒu wǔ bǎi xiāng.","Tồn kho còn 500 thùng.","Trả lời"],["今天发货，明天到货。","Jīn tiān fā huò, míng tiān dào huò.","Hôm nay gửi, mai đến.","Thông báo"],["请清点一下数量。","Qǐng qīng diǎn yí xià shù liàng.","Nhờ kiểm đếm số lượng.","Yêu cầu"],["数量不对，缺两箱。","Shù liàng bú duì, quē liǎng xiāng.","Số lượng sai, thiếu 2 thùng.","Báo lỗi"],["这里多一箱，发错了。","Zhè lǐ duō yì xiāng, fā cuò le.","Chỗ này thừa 1 thùng, gửi sai.","Báo lỗi"],["有几箱损坏了。","Yǒu jǐ xiāng sǔn huài le.","Có mấy thùng hỏng.","Báo lỗi"],["请签收一下。","Qǐng qiān shōu yí xià.","Nhờ ký nhận.","Kết thúc giao"],["这个问题需要赔偿。","Zhè ge wèn tí xū yào péi cháng.","Vấn đề này cần bồi thường.","Yêu cầu"],["我们马上补发。","Wǒ men mǎ shàng bǔ fā.","Chúng tôi gửi bù ngay.","Cam kết"]],
+hoiThoai:[{title:"Giao nhận hàng",lines:[["A (bạn)","王总，今天发货，明天到货。货放在仓库A区。","Wáng zǒng, jīn tiān fā huò, míng tiān dào huò. Huò fàng zài cāng kù A qū.","Anh Vương, hôm nay gửi hàng, mai đến. Hàng để ở kho khu A."],["B","好的。到了以后请清点数量。","Hǎo de. Dào le yǐ hòu qǐng qīng diǎn shù liàng.","Được. Đến rồi nhờ kiểm đếm số lượng."],["A","没问题。… 王总，数量不对，缺两箱。","Méi wèn tí. … Wáng zǒng, shù liàng bú duì, quē liǎng xiāng.","Không vấn đề. … Anh Vương, số lượng sai, thiếu 2 thùng."],["B","我查一下。可能是发货的时候漏了，我们马上补发。","Wǒ chá yí xià. Kě néng shì fā huò de shí hou lòu le, wǒ men mǎ shàng bǔ fā.","Tôi kiểm tra. Có thể lúc gửi bị sót, chúng tôi gửi bù ngay."]]},{title:"Xử lý hàng hỏng",lines:[["A","王总，这次到货有几箱损坏了。","Wáng zǒng, zhè cì dào huò yǒu jǐ xiāng sǔn huài le.","Anh Vương, lần này hàng đến có mấy thùng hỏng."],["B","严重吗？拍照给我看看。","Yán zhòng ma? Pāi zhào gěi wǒ kàn kan.","Nghiêm trọng không? Chụp ảnh cho tôi xem."],["A","好的，发您微信了。这个问题需要赔偿。","Hǎo de, fā nín wēi xìn le. Zhè ge wèn tí xū yào péi cháng.","Được, gửi WeChat anh rồi. Vấn đề này cần bồi thường."],["B","我确认一下，明天回复您方案。","Wǒ què rèn yí xià, míng tiān huí fù nín fāng àn.","Tôi xác nhận chút, mai trả lời anh phương án."]]}],
+baiTap:["Giao nhận: Giáo viên là bên giao hàng, bạn kiểm đếm và báo lỗi.","Xử lý sự cố: Giáo viên đưa 3 tình huống, bạn đề xuất giải pháp.","Nghe số liệu: Giáo viên đọc 5 câu về số lượng, bạn ghi lại và phát hiện sai lệch."],
+baiVeNha:["Viết 1 biên bản giao nhận ngắn.","Thực hành kiểm đếm hàng thật (nếu có).","Tự đánh giá: Tôi xử lý sự cố giao nhận chưa? ___"]
+};
+
+GT_DATA["5-1"] = {
+title:"Bài 17: Giá thuê – Đặt cọc – Tạm ứng – Thời hạn thanh toán",
+mucTieu:"Trao đổi về giá thuê, đặt cọc, tạm ứng. Thống nhất thời hạn thanh toán, kỳ thanh toán. Xử lý điều chỉnh giá.",
+tuVung:[["租金","zū jīn","Tiền thuê"],["押金","yā jīn","Đặt cọc"],["预付","yù fù","Trả trước"],["定金","dìng jīn","Tiền đặt cọc"],["付款","fù kuǎn","Thanh toán"],["期限","qī xiàn","Thời hạn"],["每月","měi yuè","Hàng tháng"],["季度","jì dù","Quý"],["价格","jià gé","Giá"],["涨价","zhǎng jià","Tăng giá"],["降","jiàng","Giảm"],["合同","hé tóng","Hợp đồng"],["协商","xié shāng","Thương lượng"]],
+mauCau:[["租金是多少？","Zū jīn shì duō shao?","Tiền thuê bao nhiêu?","Hỏi giá"],["每月两万人民币。","Měi yuè liǎng wàn rén mín bì.","Mỗi tháng 20.000 NDT.","Trả lời"],["押金怎么算？","Yā jīn zěn me suàn?","Đặt cọc tính thế nào?","Hỏi"],["押金是三个月的租金。","Yā jīn shì sān ge yuè de zū jīn.","Đặt cọc bằng 3 tháng tiền thuê.","Trả lời"],["付款期限是什么时候？","Fù kuǎn qī xiàn shì shén me shí hou?","Thời hạn thanh toán là khi nào?","Hỏi"],["每月五号前付款。","Měi yuè wǔ hào qián fù kuǎn.","Thanh toán trước ngày 5 hàng tháng.","Trả lời"],["可以按季度付吗？","Kě yǐ àn jì dù fù ma?","Có thể trả theo quý không?","Đề xuất"],["可以，季度付有2%优惠。","Kě yǐ, jì dù fù yǒu bǎi fēn zhī èr yōu huì.","Được, trả theo quý có ưu đãi 2%.","Trả lời"],["价格能再降一点吗？","Jià gé néng zài jiàng yì diǎn ma?","Giá có thể giảm chút không?","Thương lượng"],["我们可以协商。","Wǒ men kě yǐ xié shāng.","Chúng ta có thể thương lượng.","Đáp"],["需要预付三个月。","Xū yào yù fù sān ge yuè.","Cần trả trước 3 tháng.","Yêu cầu"],["好的，写进合同吧。","Hǎo de, xiě jìn hé tóng ba.","Được, ghi vào hợp đồng nhé.","Kết luận"]],
+hoiThoai:[{title:"Thương lượng giá thuê và đặt cọc",lines:[["A (bạn)","王总，租金每月两万人民币，押金是三个月的租金。","Wáng zǒng, zū jīn měi yuè liǎng wàn rén mín bì, yā jīn shì sān ge yuè de zū jīn.","Anh Vương, tiền thuê 20.000 NDT/tháng, đặt cọc bằng 3 tháng tiền thuê."],["B","价格能再降一点吗？我们签三年合同。","Jià gé néng zài jiàng yì diǎn ma? Wǒ men qiān sān nián hé tóng.","Giá giảm chút được không? Chúng tôi ký hợp đồng 3 năm."],["A","签三年可以优惠5%。付款期限每月五号前。","Qiān sān nián kě yǐ yōu huì bǎi fēn zhī wǔ. Fù kuǎn qī xiàn měi yuè wǔ hào qián.","Ký 3 năm có thể ưu đãi 5%. Thời hạn thanh toán trước ngày 5 hàng tháng."],["B","好的，可以按季度付吗？","Hǎo de, kě yǐ àn jì dù fù ma?","Được, có thể trả theo quý không?"],["A","可以，季度付再优惠2%。我们写进合同吧。","Kě yǐ, jì dù fù zài yōu huì bǎi fēn zhī èr. Wǒ men xiě jìn hé tóng ba.","Được, trả theo quý ưu đãi thêm 2%. Chúng ta ghi vào hợp đồng nhé."]]},{title:"Xử lý chậm thanh toán",lines:[["A","王总，这个月的租金还没收到，付款期限是五号。","Wáng zǒng, zhè ge yuè de zū jīn hái méi shōu dào, fù kuǎn qī xiàn shì wǔ hào.","Anh Vương, tiền thuê tháng này chưa nhận được, hạn thanh toán là ngày 5."],["B","不好意思，最近资金有点紧张，能延到十号吗？","Bù hǎo yì si, zuì jìn zī jīn yǒu diǎn jǐn zhāng, néng yán dào shí hào ma?","Xin lỗi, gần đây vốn hơi căng, có thể hoãn đến ngày 10 không?"],["A","可以，但需要书面确认，下次请按时付款。","Kě yǐ, dàn xū yào shū miàn què rèn, xià cì qǐng àn shí fù kuǎn.","Được, nhưng cần xác nhận bằng văn bản, lần sau nhờ thanh toán đúng hạn."],["B","好的，谢谢理解！","Hǎo de, xiè xie lǐ jiě!","Được, cảm ơn đã thông cảm!"]]}],
+baiTap:["Thương lượng giá: Giáo viên là chủ nhà, bạn là bên thuê, thương lượng giá + kỳ thanh toán.","Xử lý chậm thanh toán: Giáo viên đưa 3 tình huống, bạn xử lý linh hoạt.","Nghe số liệu: Giáo viên đọc 5 câu về giá/tiền tệ, bạn ghi lại chính xác."],
+baiVeNha:["Viết 1 tin nhắn thương lượng giá thuê (chữ Hán + pinyin).","Ôn cách đọc số tiền lớn (vạn, ức, triệu).","Tự đánh giá: Tôi thương lượng giá tự tin chưa? ___"]
+};
+
+GT_DATA["5-2"] = {
+title:"Bài 18: Chuyển khoản – Công nợ – Hóa đơn – Xác nhận nhận tiền",
+mucTieu:"Yêu cầu chuyển khoản, xác nhận đã nhận tiền. Trao đổi về công nợ, hóa đơn, chứng từ. Xử lý sai sót trong thanh toán.",
+tuVung:[["转账","zhuǎn zhàng","Chuyển khoản"],["账户","zhàng hù","Tài khoản"],["到账","dào zhàng","Vào tài khoản"],["金额","jīn é","Số tiền"],["发票","fā piào","Hóa đơn"],["收据","shōu jù","Biên lai"],["凭证","píng zhèng","Chứng từ"],["债务","zhài wù","Nợ"],["欠","qiàn","Nợ/thiếu"],["余额","yú é","Số dư"],["对账","duì zhàng","Đối chiếu"],["错误","cuò wù","Sai sót"],["补","bǔ","Bổ sung"]],
+mauCau:[["请转账到我们的账户。","Qǐng zhuǎn zhàng dào wǒ men de zhàng hù.","Nhờ chuyển khoản vào tài khoản chúng tôi.","Yêu cầu"],["账户号码发给我。","Zhàng hù hào mǎ fā gěi wǒ.","Gửi số tài khoản cho tôi.","Yêu cầu"],["已经转账了，请查收。","Yǐ jīng zhuǎn zhàng le, qǐng chá shōu.","Đã chuyển khoản, nhờ kiểm tra.","Thông báo"],["收到了，金额正确。","Shōu dào le, jīn é zhèng què.","Đã nhận, số tiền đúng.","Xác nhận"],["还没到账，可能明天到。","Hái méi dào zhàng, kě néng míng tiān dào.","Chưa vào tài khoản, có thể mai.","Thông báo"],["请开发票。","Qǐng kāi fā piào.","Nhờ xuất hóa đơn.","Yêu cầu"],["发票什么时候能开？","Fā piào shén me shí hou néng kāi?","Hóa đơn khi nào xuất?","Hỏi"],["这是付款凭证。","Zhè shì fù kuǎn píng zhèng.","Đây là chứng từ thanh toán.","Đưa"],["你们还欠三万。","Nǐ men hái qiàn sān wàn.","Các bạn còn nợ 30.000.","Nhắc nợ"],["我们对一下账。","Wǒ men duì yí xià zhàng.","Chúng ta đối chiếu sổ sách.","Đề xuất"],["金额有错误，请补一下。","Jīn é yǒu cuò wù, qǐng bǔ yí xià.","Số tiền sai, nhờ bổ sung.","Xử lý"],["不好意思，马上补。","Bù hǎo yì si, mǎ shàng bǔ.","Xin lỗi, bổ sung ngay.","Cam kết"]],
+hoiThoai:[{title:"Yêu cầu chuyển khoản và xác nhận",lines:[["A (bạn)","王总，请转账到我们的账户，账户号码发您微信了。","Wáng zǒng, qǐng zhuǎn zhàng dào wǒ men de zhàng hù, zhàng hù hào mǎ fā nín wēi xìn le.","Anh Vương, nhờ chuyển khoản vào tài khoản chúng tôi, số tài khoản gửi WeChat anh rồi."],["B","好的，今天转。… 已经转账了，请查收。","Hǎo de, jīn tiān zhuǎn. … Yǐ jīng zhuǎn zhàng le, qǐng chá shōu.","Được, hôm nay chuyển. … Đã chuyển rồi, nhờ kiểm tra."],["A","收到了，金额正确，谢谢！","Shōu dào le, jīn é zhèng què, xiè xie!","Đã nhận, số tiền đúng, cảm ơn!"],["B","好的，请开发票。","Hǎo de, qǐng kāi fā piào.","Được, nhờ xuất hóa đơn."]]},{title:"Đối chiếu công nợ",lines:[["A","王总，我们对一下账。你们还欠三万，这是付款凭证。","Wáng zǒng, wǒ men duì yí xià zhàng. Nǐ men hái qiàn sān wàn, zhè shì fù kuǎn píng zhèng.","Anh Vương, chúng ta đối chiếu sổ. Các anh còn nợ 30.000, đây là chứng từ thanh toán."],["B","我看看。… 金额有错误，我们只欠两万五。","Wǒ kàn kan. … Jīn é yǒu cuò wù, wǒ men zhǐ qiàn liǎng wàn wǔ.","Để tôi xem. … Số tiền sai, chúng tôi chỉ nợ 25.000."],["A","不好意思，我查一下。… 您说得对，是两万五，请补一下凭证。","Bù hǎo yì si, wǒ chá yí xià. … Nín shuō de duì, shì liǎng wàn wǔ, qǐng bǔ yí xià píng zhèng.","Xin lỗi, tôi kiểm tra. … Anh nói đúng, là 25.000, nhờ bổ sung chứng từ."],["B","没问题，明天发您。","Méi wèn tí, míng tiān fā nín.","Không vấn đề, mai gửi anh."]]}],
+baiTap:["Yêu cầu chuyển khoản: Giáo viên là đối tác, bạn yêu cầu chuyển khoản, xác nhận nhận tiền.","Đối chiếu công nợ: Giáo viên đưa 3 tình huống sai lệch, bạn xử lý.","Nghe số liệu: Giáo viên đọc 5 câu về số tiền, bạn ghi lại và kiểm tra."],
+baiVeNha:["Viết 1 tin nhắn yêu cầu chuyển khoản (chữ Hán + pinyin).","Học thuộc cách đọc số tiền lớn (vạn, ức, triệu).","Tự đánh giá: Tôi xác nhận được giao dịch chưa? ___"]
+};
+
+GT_DATA["5-3"] = {
+title:"Bài 19: Mở tài khoản – Chuyển tiền quốc tế – Tỷ giá – Phí dịch vụ",
+mucTieu:"Hướng dẫn mở tài khoản ngân hàng. Trao đổi về chuyển tiền trong nước và quốc tế. Giải thích tỷ giá, ngoại tệ, phí dịch vụ.",
+tuVung:[["开户","kāi hù","Mở tài khoản"],["护照","hù zhào","Hộ chiếu"],["营业执照","yíng yè zhí zhào","Giấy phép kinh doanh"],["网银","wǎng yín","Internet Banking"],["汇款","huì kuǎn","Chuyển tiền"],["国际","guó jì","Quốc tế"],["国内","guó nèi","Trong nước"],["汇率","huì lǜ","Tỷ giá"],["美元","měi yuán","USD"],["人民币","rén mín bì","NDT"],["外汇","wài huì","Ngoại tệ"],["手续费","shǒu xù fèi","Phí giao dịch"],["电报费","diàn bào fèi","Phí điện báo"]],
+mauCau:[["开账户需要什么材料？","Kāi zhàng hù xū yào shén me cái liào?","Mở tài khoản cần giấy tờ gì?","Hỏi"],["需要护照、营业执照和税务登记证。","Xū yào hù zhào, yíng yè zhí zhào hé shuì wù dēng jì zhèng.","Cần hộ chiếu, giấy phép kinh doanh và đăng ký thuế.","Trả lời"],["可以开通网银吗？","Kě yǐ kāi tōng wǎng yín ma?","Có thể mở Internet Banking không?","Hỏi"],["可以，网银免费开通。","Kě yǐ, wǎng yín miǎn fèi kāi tōng.","Được, Internet Banking miễn phí.","Trả lời"],["汇款到中国需要多久？","Huì kuǎn dào Zhōng guó xū yào duō jiǔ?","Chuyển tiền sang Trung Quốc mất bao lâu?","Hỏi"],["一般两到三个工作日。","Yì bān liǎng dào sān ge gōng zuò rì.","Thường 2–3 ngày làm việc.","Trả lời"],["今天汇率是多少？","Jīn tiān huì lǜ shì duō shao?","Tỷ giá hôm nay bao nhiêu?","Hỏi"],["一美元等于七点二人民币。","Yì měi yuán děng yú qī diǎn èr rén mín bì.","1 USD = 7,2 NDT.","Trả lời"],["手续费怎么收？","Shǒu xù fèi zěn me shōu?","Phí giao dịch thu thế nào?","Hỏi"],["千分之三，最低五十块。","Qiān fēn zhī sān, zuì dī wǔ shí kuài.","0,3%, tối thiểu 50 tệ.","Trả lời"],["还有电报费。","Hái yǒu diàn bào fèi.","Còn phí điện báo.","Bổ sung"],["可以用人民币结算吗？","Kě yǐ yòng rén mín bì jié suàn ma?","Có thể thanh toán bằng NDT không?","Hỏi"]],
+hoiThoai:[{title:"Hướng dẫn mở tài khoản",lines:[["A (bạn)","王总，开账户需要什么材料？","Wáng zǒng, kāi zhàng hù xū yào shén me cái liào?","Anh Vương, mở tài khoản cần giấy tờ gì?"],["B","需要护照、营业执照和税务登记证。","Xū yào hù zhào, yíng yè zhí zhào hé shuì wù dēng jì zhèng.","Cần hộ chiếu, giấy phép kinh doanh và đăng ký thuế."],["A","好的。可以开通网银吗？","Hǎo de. Kě yǐ kāi tōng wǎng yín ma?","Được. Có thể mở Internet Banking không?"],["B","可以，网银免费开通。我帮您预约。","Kě yǐ, wǎng yín miǎn fèi kāi tōng. Wǒ bāng nín yù yuē.","Được, Internet Banking miễn phí. Tôi đặt lịch giúp anh."]]},{title:"Chuyển tiền quốc tế",lines:[["A","王总，您要汇款到中国，对吗？","Wáng zǒng, nín yào huì kuǎn dào Zhōng guó, duì ma?","Anh Vương, anh muốn chuyển tiền sang Trung Quốc, đúng không?"],["B","对，今天汇率是多少？手续费怎么收？","Duì, jīn tiān huì lǜ shì duō shao? Shǒu xù fèi zěn me shōu?","Đúng, tỷ giá hôm nay bao nhiêu? Phí thế nào?"],["A","一美元等于七点二人民币。手续费千分之三，最低五十块，还有电报费。到账一般两到三个工作日。","Yì měi yuán děng yú qī diǎn èr rén mín bì. Shǒu xù fèi qiān fēn zhī sān, zuì dī wǔ shí kuài, hái yǒu diàn bào fèi. Dào zhàng yì bān liǎng dào sān ge gōng zuò rì.","1 USD = 7,2 NDT. Phí 0,3%, tối thiểu 50 tệ, còn phí điện báo. Vào tài khoản thường 2–3 ngày làm việc."],["B","好的，可以用人民币结算吗？","Hǎo de, kě yǐ yòng rén mín bì jié suàn ma?","Được, có thể thanh toán bằng NDT không?"],["A","可以，中越边境贸易常用人民币结算。","Kě yǐ, Zhōng Yuè biān jìng mào yì cháng yòng rén mín bì jié suàn.","Được, thương mại biên giới Trung–Việt thường dùng NDT."]]}],
+baiTap:["Hướng dẫn mở tài khoản: Giáo viên là khách, bạn hướng dẫn từng bước.","Giải thích tỷ giá – phí: Giáo viên đưa 3 tình huống, bạn tính toán và giải thích.","Nghe số liệu: Giáo viên đọc 5 câu về tỷ giá/phí, bạn ghi lại."],
+baiVeNha:["Viết 1 bảng tóm tắt phí chuyển tiền quốc tế (bằng tiếng Trung).","Học thuộc cách đọc tỷ giá, phần trăm, số thập phân.","Tự đánh giá: Tôi giải thích được tỷ giá/phí chưa? ___"]
+};
+
+GT_DATA["5-4"] = {
+title:"Bài 20: Vay vốn – Lãi suất – Hạn mức – Tài sản thế chấp – FDI",
+mucTieu:"Trao đổi về vay vốn, lãi suất, hạn mức tín dụng. Giải thích tài sản thế chấp, điều kiện vay. Giới thiệu hồ sơ pháp lý và thủ tục đầu tư FDI cơ bản.",
+tuVung:[["贷款","dài kuǎn","Khoản vay"],["利率","lì lǜ","Lãi suất"],["年利率","nián lì lǜ","Lãi suất năm"],["额度","é dù","Hạn mức"],["抵押","dǐ yā","Thế chấp"],["担保","dān bǎo","Bảo lãnh"],["信用","xìn yòng","Tín dụng"],["还款","huán kuǎn","Trả nợ"],["分期","fēn qī","Trả góp"],["审批","shěn pī","Phê duyệt"],["资料","zī liào","Hồ sơ"],["许可证","xǔ kě zhèng","Giấy phép"],["法律","fǎ lǜ","Pháp lý"]],
+mauCau:[["贷款利率是多少？","Dài kuǎn lì lǜ shì duō shao?","Lãi suất vay bao nhiêu?","Hỏi"],["年利率6%，期限五年。","Nián lì lǜ bǎi fēn zhī liù, qī xiàn wǔ nián.","Lãi suất 6%/năm, thời hạn 5 năm.","Trả lời"],["额度能贷多少？","É dù néng dài duō shao?","Hạn mức vay được bao nhiêu?","Hỏi"],["最高可以贷五百万人民币。","Zuì gāo kě yǐ dài wǔ bǎi wàn rén mín bì.","Tối đa vay 5 triệu NDT.","Trả lời"],["需要什么抵押？","Xū yào shén me dǐ yā?","Cần thế chấp gì?","Hỏi"],["需要房产或土地抵押。","Xū yào fáng chǎn huò tǔ dì dǐ yā.","Cần thế chấp nhà hoặc đất.","Trả lời"],["还款方式是什么？","Huán kuǎn fāng shì shì shén me?","Cách trả nợ thế nào?","Hỏi"],["可以分期还款，按月或按季度。","Kě yǐ fēn qī huán kuǎn, àn yuè huò àn jì dù.","Có thể trả góp, theo tháng hoặc quý.","Trả lời"],["审批需要多久？","Shěn pī xū yào duō jiǔ?","Phê duyệt mất bao lâu?","Hỏi"],["一般两到三周，资料齐全的话。","Yì bān liǎng dào sān zhōu, zī liào qí quán de huà.","Thường 2–3 tuần nếu hồ sơ đầy đủ.","Trả lời"],["需要准备什么资料？","Xū yào zhǔn bèi shén me zī liào?","Cần chuẩn bị hồ sơ gì?","Hỏi"],["营业执照、财务报表、抵押物证明。","Yíng yè zhí zhào, cái wù bào biǎo, dǐ yā wù zhèng míng.","Giấy phép kinh doanh, báo cáo tài chính, giấy tờ thế chấp.","Trả lời"]],
+hoiThoai:[{title:"Tư vấn vay vốn",lines:[["A (bạn)","王总，您想了解贷款，对吗？","Wáng zǒng, nín xiǎng liǎo jiě dài kuǎn, duì ma?","Anh Vương, anh muốn tìm hiểu khoản vay, đúng không?"],["B","对。利率多少？额度能贷多少？","Duì. Lì lǜ duō shao? É dù néng dài duō shao?","Đúng. Lãi suất bao nhiêu? Hạn mức vay được bao nhiêu?"],["A","年利率6%，期限五年，最高可以贷五百万人民币。需要房产或土地抵押。","Nián lì lǜ bǎi fēn zhī liù, qī xiàn wǔ nián, zuì gāo kě yǐ dài wǔ bǎi wàn rén mín bì. Xū yào fáng chǎn huò tǔ dì dǐ yā.","Lãi suất 6%/năm, thời hạn 5 năm, tối đa 5 triệu NDT. Cần thế chấp nhà hoặc đất."],["B","还款方式是什么？审批需要多久？","Huán kuǎn fāng shì shì shén me? Shěn pī xū yào duō jiǔ?","Cách trả nợ thế nào? Phê duyệt mất bao lâu?"],["A","可以分期还款，按月或按季度。审批一般两到三周，资料齐全的话。","Kě yǐ fēn qī huán kuǎn, àn yuè huò àn jì dù. Shěn pī yì bān liǎng dào sān zhōu, zī liào qí quán de huà.","Có thể trả góp theo tháng hoặc quý. Phê duyệt thường 2–3 tuần nếu hồ sơ đầy đủ."]]},{title:"Giới thiệu thủ tục FDI cơ bản",lines:[["A","王总，关于投资许可证，需要准备营业执照、投资计划、财务报表和土地租赁合同。","Wáng zǒng, guān yú tóu zī xǔ kě zhèng, xū yào zhǔn bèi yíng yè zhí zhào, tóu zī jì huà, cái wù bào biǎo hé tǔ dì zū lìn hé tóng.","Anh Vương, về giấy phép đầu tư, cần chuẩn bị giấy phép kinh doanh, kế hoạch đầu tư, báo cáo tài chính và hợp đồng thuê đất."],["B","审批时间多久？","Shěn pī shí jiān duō jiǔ?","Thời gian phê duyệt bao lâu?"],["A","一般四到六周。我们可以协助准备资料。","Yì bān sì dào liù zhōu. Wǒ men kě yǐ xié zhù zhǔn bèi zī liào.","Thường 4–6 tuần. Chúng tôi có thể hỗ trợ chuẩn bị hồ sơ."],["B","好的，谢谢！请发我资料清单。","Hǎo de, xiè xie! Qǐng fā wǒ zī liào qīng dān.","Được, cảm ơn! Nhờ gửi tôi danh mục hồ sơ."]]}],
+baiTap:["Tư vấn vay: Giáo viên là khách, bạn tư vấn lãi suất, hạn mức, thế chấp, thời hạn.","Giải thích FDI: Giáo viên đưa 3 câu hỏi về thủ tục, bạn trả lời.","Nghe số liệu: Giáo viên đọc 5 câu về lãi suất/hạn mức, bạn ghi lại và tính toán."],
+baiVeNha:["Viết 1 bảng tóm tắt điều kiện vay vốn (bằng tiếng Trung).","Học thuộc cách đọc lãi suất, phần trăm, số tiền lớn.","Tự đánh giá: Tôi tư vấn được sản phẩm vay chưa? ___"]
+};
+
+GT_DATA["6-1"] = {
+title:"Bài 21: Điều khoản hợp đồng – Thời hạn – Thương lượng giá",
+mucTieu:"Đọc hiểu và trao đổi các điều khoản hợp đồng cơ bản. Thương lượng thời hạn, giá cả, điều kiện thanh toán. Đề xuất phương án, xin thời gian xem xét.",
+tuVung:[["合同","hé tóng","Hợp đồng"],["条款","tiáo kuǎn","Điều khoản"],["生效","shēng xiào","Có hiệu lực"],["终止","zhōng zhǐ","Chấm dứt"],["续签","xù qiān","Gia hạn"],["折扣","zhé kòu","Chiết khấu"],["付款方式","fù kuǎn fāng shì","Phương thức thanh toán"],["违约金","wéi yuē jīn","Phí vi phạm"],["责任","zé rèn","Trách nhiệm"],["考虑","kǎo lǜ","Xem xét"],["接受","jiē shòu","Chấp nhận"]],
+mauCau:[["我们看一下合同条款。","Wǒ men kàn yí xià hé tóng tiáo kuǎn.","Chúng ta xem điều khoản hợp đồng.","Mở đầu"],["合同期限三年，可以吗？","Hé tóng qī xiàn sān nián, kě yǐ ma?","Thời hạn hợp đồng 3 năm, được không?","Đề xuất"],["价格能再优惠一点吗？","Jià gé néng zài yōu huì yì diǎn ma?","Giá có thể ưu đãi thêm không?","Thương lượng"],["如果签三年，可以给5%折扣。","Rú guǒ qiān sān nián, kě yǐ gěi bǎi fēn zhī wǔ zhé kòu.","Nếu ký 3 năm, có thể chiết khấu 5%.","Đề xuất"],["付款方式是什么？","Fù kuǎn fāng shì shì shén me?","Phương thức thanh toán là gì?","Hỏi"],["按季度付款，先付后用。","Àn jì dù fù kuǎn, xiān fù hòu yòng.","Trả theo quý, trả trước dùng sau.","Trả lời"],["这一条需要修改。","Zhè yì tiáo xū yào xiū gǎi.","Điều này cần sửa.","Yêu cầu"],["违约金太高了，能降一点吗？","Wéi yuē jīn tài gāo le, néng jiàng yì diǎn ma?","Phí vi phạm cao quá, giảm chút được không?","Thương lượng"],["这个我需要考虑一下。","Zhè ge wǒ xū yào kǎo lǜ yí xià.","Cái này tôi cần xem xét.","Xin thời gian"],["我们换个方案吧。","Wǒ men huàn ge fāng àn ba.","Chúng ta đổi phương án nhé.","Đề xuất"],["这个方案我们接受。","Zhè ge fāng àn wǒ men jiē shòu.","Phương án này chúng tôi chấp nhận.","Đồng ý"],["签字后合同生效。","Qiān zì hòu hé tóng shēng xiào.","Sau khi ký hợp đồng có hiệu lực.","Kết luận"]],
+hoiThoai:[{title:"Thương lượng điều khoản hợp đồng",lines:[["A (bạn)","王总，我们看一下合同条款。合同期限三年，可以吗？","Wáng zǒng, wǒ men kàn yí xià hé tóng tiáo kuǎn. Hé tóng qī xiàn sān nián, kě yǐ ma?","Anh Vương, chúng ta xem điều khoản hợp đồng. Thời hạn 3 năm, được không?"],["B","可以。价格能再优惠一点吗？","Kě yǐ. Jià gé néng zài yōu huì yì diǎn ma?","Được. Giá có thể ưu đãi thêm không?"],["A","如果签三年，可以给5%折扣。付款方式按季度，先付后用。","Rú guǒ qiān sān nián, kě yǐ gěi bǎi fēn zhī wǔ zhé kòu. Fù kuǎn fāng shì àn jì dù, xiān fù hòu yòng.","Nếu ký 3 năm, có thể chiết khấu 5%. Thanh toán theo quý, trả trước dùng sau."],["B","付款方式可以。但违约金太高了，能降一点吗？","Fù kuǎn fāng shì kě yǐ. Dàn wéi yuē jīn tài gāo le, néng jiàng yì diǎn ma?","Thanh toán được. Nhưng phí vi phạm cao quá, giảm chút được không?"],["A","这个我需要考虑一下，明天回复您。","Zhè ge wǒ xū yào kǎo lǜ yí xià, míng tiān huí fù nín.","Cái này tôi cần xem xét, mai trả lời anh."]]},{title:"Đề xuất phương án thay thế",lines:[["A","王总，关于违约金，我们换个方案：如果提前终止，按剩余租金的10%赔偿，可以吗？","Wáng zǒng, guān yú wéi yuē jīn, wǒ men huàn ge fāng àn: rú guǒ tí qián zhōng zhǐ, àn shèng yú zū jīn de bǎi fēn zhī shí péi cháng, kě yǐ ma?","Anh Vương, về phí vi phạm, chúng ta đổi phương án: nếu chấm dứt sớm, bồi thường 10% tiền thuê còn lại, được không?"],["B","这个方案合理，我们接受。","Zhè ge fāng àn hé lǐ, wǒ men jiē shòu.","Phương án này hợp lý, chúng tôi chấp nhận."],["A","好的，那我们把这一条写进合同，签字后生效。","Hǎo de, nà wǒ men bǎ zhè yì tiáo xiě jìn hé tóng, qiān zì hòu shēng xiào.","Được, vậy chúng ta ghi điều này vào hợp đồng, ký xong có hiệu lực."]]}],
+baiTap:["Đàm phán hợp đồng: Giáo viên là đối tác, bạn thương lượng 3 điều khoản.","Đề xuất phương án: Giáo viên từ chối 2 điều khoản, bạn đưa phương án thay thế.","Xin thời gian: Thực hành 3 cách nói \"xin xem xét\" lịch sự."],
+baiVeNha:["Viết 1 bản tóm tắt điều khoản hợp đồng (5–7 dòng).","Học thuộc 10 mẫu câu đàm phán \"vàng\".","Tự đánh giá: Tôi thương lượng được bao nhiêu điều khoản? ___"]
+};
+
+GT_DATA["6-2"] = {
+title:"Bài 22: Đồng ý – Từ chối lịch sự – Đề xuất phương án",
+mucTieu:"Đồng ý một cách chuyên nghiệp. Từ chối lịch sự, không mất lòng đối tác. Đề xuất phương án thay thế.",
+tuVung:[["同意","tóng yì","Đồng ý"],["赞成","zàn chéng","Tán thành"],["没问题","méi wèn tí","Không vấn đề"],["恐怕","kǒng pà","E rằng"],["困难","kùn nan","Khó khăn"],["换","huàn","Đổi"],["建议","jiàn yì","Đề nghị"],["理解","lǐ jiě","Hiểu"],["但是","dàn shì","Nhưng"],["折中","zhé zhōng","Thỏa hiệp"],["各让一步","gè ràng yí bù","Mỗi bên nhường một bước"],["满意","mǎn yì","Hài lòng"]],
+mauCau:[["我同意这个方案。","Wǒ tóng yì zhè ge fāng àn.","Tôi đồng ý phương án này.","Đồng ý"],["没问题，可以。","Méi wèn tí, kě yǐ.","Không vấn đề, được.","Đồng ý nhanh"],["这个恐怕不行。","Zhè ge kǒng pà bù xíng.","Cái này e rằng không được.","Từ chối"],["这个不太合适。","Zhè ge bú tài hé shì.","Cái này không phù hợp lắm.","Từ chối mềm"],["这个有困难，但我们尽量。","Zhè ge yǒu kùn nan, dàn wǒ men jǐn liàng.","Cái này khó, nhưng chúng tôi cố gắng.","Từ chối khéo"],["我理解您的想法，但是...","Wǒ lǐ jiě nín de xiǎng fǎ, dàn shì...","Tôi hiểu ý ngài, nhưng...","Từ chối lịch sự"],["我们换个方案吧。","Wǒ men huàn ge fāng àn ba.","Chúng ta đổi phương án nhé.","Đề xuất"],["我建议先试三个月。","Wǒ jiàn yì xiān shì sān ge yuè.","Tôi đề nghị thử 3 tháng trước.","Đề xuất"],["我们各让一步吧。","Wǒ men gè ràng yí bù ba.","Mỗi bên nhường một bước nhé.","Thỏa hiệp"],["我们折中一下：价格降3%，期限延到五年。","Wǒ men zhé zhōng yí xià: jià gé jiàng bǎi fēn zhī sān, qī xiàn yán dào wǔ nián.","Thỏa hiệp: giá giảm 3%, thời hạn kéo đến 5 năm.","Thỏa hiệp"],["这个我需要商量一下。","Zhè ge wǒ xū yào shāng liang yí xià.","Cái này tôi cần bàn bạc.","Xin thời gian"],["希望双方都满意。","Xī wàng shuāng fāng dōu mǎn yì.","Mong cả hai bên đều hài lòng.","Kết thúc"]],
+hoiThoai:[{title:"Từ chối lịch sự",lines:[["A (bạn)","王总，关于价格，我们希望再降5%。","Wáng zǒng, guān yú jià gé, wǒ men xī wàng zài jiàng bǎi fēn zhī wǔ.","Anh Vương, về giá, chúng tôi mong giảm thêm 5%."],["B","我理解您的想法，但是5%太多了，我们利润很薄。","Wǒ lǐ jiě nín de xiǎng fǎ, dàn shì bǎi fēn zhī wǔ tài duō le, wǒ men lì rùn hěn báo.","Tôi hiểu ý anh, nhưng 5% nhiều quá, lợi nhuận chúng tôi mỏng."],["A","那您觉得多少合适？","Nà nín jué de duō shao hé shì?","Vậy anh thấy bao nhiêu phù hợp?"],["B","我们折中一下：降3%，可以吗？","Wǒ men zhé zhōng yí xià: jiàng bǎi fēn zhī sān, kě yǐ ma?","Chúng ta thỏa hiệp: giảm 3%, được không?"],["A","可以，这个方案我们接受。","Kě yǐ, zhè ge fāng àn wǒ men jiē shòu.","Được, phương án này chúng tôi chấp nhận."]]},{title:"Đề xuất phương án thay thế",lines:[["A","王总，关于付款方式，一次性付一年有困难。我们换个方案：按季度付，但每季度提前10天，可以吗？","Wáng zǒng, guān yú fù kuǎn fāng shì, yí cì xìng fù yì nián yǒu kùn nan. Wǒ men huàn ge fāng àn: àn jì dù fù, dàn měi jì dù tí qián shí tiān, kě yǐ ma?","Anh Vương, về thanh toán, trả 1 năm 1 lần có khó khăn. Đổi phương án: trả theo quý, nhưng mỗi quý trước 10 ngày, được không?"],["B","这个方案可以接受。","Zhè ge fāng àn kě yǐ jiē shòu.","Phương án này chấp nhận được."],["A","好的，希望双方都满意。","Hǎo de, xī wàng shuāng fāng dōu mǎn yì.","Được, mong cả hai bên đều hài lòng."]]}],
+baiTap:["Từ chối 3 tình huống: Giáo viên đưa 3 yêu cầu, bạn từ chối lịch sự và đề xuất phương án.","Thỏa hiệp: Giáo viên đưa 2 bên lệch nhau, bạn đàm phán \"mỗi bên nhường một bước\".","Nghe – phân loại: Giáo viên đọc 5 câu, bạn phân loại."],
+baiVeNha:["Viết 3 cách từ chối lịch sự (chữ Hán + pinyin).","Thực hành đàm phán 1 tình huống thật (nếu có).","Tự đánh giá: Tôi từ chối mà không mất lòng chưa? ___"]
+};
+
+GT_DATA["6-3"] = {
+title:"Bài 23: Gia hạn hợp đồng – Mở rộng mặt bằng – Kế hoạch đầu tư",
+mucTieu:"Đề xuất gia hạn hợp đồng, mở rộng mặt bằng. Tìm hiểu kế hoạch đầu tư của đối tác. Giới thiệu cơ hội hợp tác mới.",
+tuVung:[["续签","xù qiān","Gia hạn"],["延长","yán cháng","Kéo dài"],["扩大","kuò dà","Mở rộng"],["增加","zēng jiā","Tăng thêm"],["计划","jì huà","Kế hoạch"],["阶段","jiē duàn","Giai đoạn"],["预计","yù jì","Dự kiến"],["机会","jī huì","Cơ hội"],["共赢","gòng yíng","Cùng thắng"],["支持","zhī chí","Hỗ trợ"],["发展","fā zhǎn","Phát triển"]],
+mauCau:[["合同快到期了，我们想续签。","Hé tóng kuài dào qī le, wǒ men xiǎng xù qiān.","Hợp đồng sắp hết hạn, chúng tôi muốn gia hạn.","Đề xuất"],["想续签几年？","Xiǎng xù qiān jǐ nián?","Muốn gia hạn mấy năm?","Hỏi"],["想续签五年，可以吗？","Xiǎng xù qiān wǔ nián, kě yǐ ma?","Muốn gia hạn 5 năm, được không?","Đề xuất"],["我们想扩大面积，增加生产线。","Wǒ men xiǎng kuò dà miàn jī, zēng jiā shēng chǎn xiàn.","Chúng tôi muốn mở rộng diện tích, thêm dây chuyền.","Đề xuất"],["需要扩大多少？","Xū yào kuò dà duō shao?","Cần mở rộng bao nhiêu?","Hỏi"],["大概再增加一千平方米。","Dà gài zài zēng jiā yì qiān píng fāng mǐ.","Khoảng thêm 1000 m².","Trả lời"],["您的投资计划是什么？","Nín de tóu zī jì huà shì shén me?","Kế hoạch đầu tư của ngài là gì?","Hỏi"],["我们计划分两个阶段，预计明年完成。","Wǒ men jì huà fēn liǎng ge jiē duàn, yù jì míng nián wán chéng.","Chúng tôi chia 2 giai đoạn, dự kiến năm sau xong.","Trả lời"],["这是很好的合作机会。","Zhè shì hěn hǎo de hé zuò jī huì.","Đây là cơ hội hợp tác tốt.","Nhận xét"],["政府有优惠政策支持。","Zhèng fǔ yǒu yōu huì zhèng cè zhī chí.","Chính phủ có chính sách ưu đãi hỗ trợ.","Giới thiệu"],["希望我们合作共赢。","Xī wàng wǒ men hé zuò gòng yíng.","Mong chúng ta hợp tác cùng thắng.","Kết thúc"],["我们一起发展。","Wǒ men yì qǐ fā zhǎn.","Chúng ta cùng phát triển.","Kết thúc"]],
+hoiThoai:[{title:"Đề xuất gia hạn và mở rộng",lines:[["A (bạn)","王总，合同快到期了，我们想续签五年，可以吗？","Wáng zǒng, hé tóng kuài dào qī le, wǒ men xiǎng xù qiān wǔ nián, kě yǐ ma?","Anh Vương, hợp đồng sắp hết hạn, chúng tôi muốn gia hạn 5 năm, được không?"],["B","可以。另外，我们想扩大面积，增加生产线。","Kě yǐ. Lìng wài, wǒ men xiǎng kuò dà miàn jī, zēng jiā shēng chǎn xiàn.","Được. Ngoài ra, chúng tôi muốn mở rộng diện tích, thêm dây chuyền."],["A","需要扩大多少？","Xū yào kuò dà duō shao?","Cần mở rộng bao nhiêu?"],["B","大概再增加一千平方米。","Dà gài zài zēng jiā yì qiān píng fāng mǐ.","Khoảng thêm 1000 m²."],["A","没问题，旁边还有空地，可以一起规划。","Méi wèn tí, páng biān hái yǒu kōng dì, kě yǐ yì qǐ guī huà.","Không vấn đề, bên cạnh còn đất trống, có thể quy hoạch cùng."]]},{title:"Tìm hiểu kế hoạch đầu tư",lines:[["A","王总，您的投资计划是什么？","Wáng zǒng, nín de tóu zī jì huà shì shén me?","Anh Vương, kế hoạch đầu tư của anh là gì?"],["B","我们计划分两个阶段，第一阶段增加两条生产线，第二阶段建新车间，预计明年完成。","Wǒ men jì huà fēn liǎng ge jiē duàn, dì yī jiē duàn zēng jiā liǎng tiáo shēng chǎn xiàn, dì èr jiē duàn jiàn xīn chē jiān, yù jì míng nián wán chéng.","Chúng tôi chia 2 giai đoạn: giai đoạn 1 thêm 2 dây chuyền, giai đoạn 2 xây xưởng mới, dự kiến năm sau xong."],["A","这是很好的合作机会。政府有优惠政策支持，我们可以协助办理手续。","Zhè shì hěn hǎo de hé zuò jī huì. Zhèng fǔ yǒu yōu huì zhèng cè zhī chí, wǒ men kě yǐ xié zhù bàn lǐ shǒu xù.","Đây là cơ hội hợp tác tốt. Chính phủ có chính sách ưu đãi, chúng tôi có thể hỗ trợ làm thủ tục."],["B","太好了，希望我们合作共赢！","Tài hǎo le, xī wàng wǒ men hé zuò gòng yíng!","Tốt quá, mong chúng ta hợp tác cùng thắng!"]]}],
+baiTap:["Đề xuất gia hạn: Giáo viên là đối tác, bạn đề xuất gia hạn + mở rộng + tìm hiểu kế hoạch.","Giới thiệu cơ hội: Thực hành 3 câu giới thiệu cơ hội hợp tác mới.","Nghe – tóm tắt: Giáo viên đọc 1 kế hoạch đầu tư, bạn tóm tắt lại 3 ý chính."],
+baiVeNha:["Viết 1 đề xuất gia hạn hợp đồng ngắn (5 câu).","Chuẩn bị 1 bài nói 3 phút về cơ hội hợp tác tại KKT Vũng Áng.","Tự đánh giá: Tôi đề xuất được kế hoạch mở rộng chưa? ___"]
+};
+
+GT_DATA["6-4"] = {
+title:"Bài 24: Giới thiệu KKT Vũng Áng – Tổng ôn tập",
+mucTieu:"Thuyết trình 3–5 phút giới thiệu KKT Vũng Áng bằng tiếng Trung. Tổng ôn tập toàn khóa. Chuẩn bị cho bài kiểm tra cuối khóa.",
+tuVung:[["位置","wèi zhì","Vị trí"],["优势","yōu shì","Ưu thế"],["税收","shuì shōu","Thuế"],["土地","tǔ dì","Đất"],["劳动力","láo dòng lì","Lao động"],["配套","pèi tào","Hạ tầng phụ trợ"],["环境","huán jìng","Môi trường"],["潜力","qián lì","Tiềm năng"],["考察","kǎo chá","Khảo sát"]],
+mauCau:[["欢迎来到KKT Vũng Áng考察。","Huān yíng lái dào KKT Vũng Áng kǎo chá.","Chào mừng đến KKT Vũng Áng khảo sát.","Mở đầu"],["这里位置很好，交通方便。","Zhè lǐ wèi zhì hěn hǎo, jiāo tōng fāng biàn.","Vị trí tốt, giao thông thuận tiện.","Giới thiệu"],["附近有深水港、高速公路和国际机场。","Fù jìn yǒu shēn shuǐ gǎng, gāo sù gōng lù hé guó jì jī chǎng.","Gần có cảng nước sâu, cao tốc và sân bay quốc tế.","Hạ tầng"],["政府有税收和土地优惠政策。","Zhèng fǔ yǒu shuì shōu hé tǔ dì yōu huì zhèng cè.","Chính phủ có ưu đãi thuế và đất.","Chính sách"],["劳动力充足，成本合理。","Láo dòng lì chōng zú, chéng běn hé lǐ.","Lao động dồi dào, chi phí hợp lý.","Nguồn lực"],["配套完善，投资环境很好。","Pèi tào wán shàn, tóu zī huán jìng hěn hǎo.","Hạ tầng phụ trợ hoàn thiện, môi trường đầu tư tốt.","Tổng kết"],["发展潜力很大。","Fā zhǎn qián lì hěn dà.","Tiềm năng phát triển lớn.","Nhấn mạnh"],["欢迎您来投资。","Huān yíng nín lái tóu zī.","Chào mừng ngài đến đầu tư.","Mời"],["我们可以协助办理手续。","Wǒ men kě yǐ xié zhù bàn lǐ shǒu xù.","Chúng tôi có thể hỗ trợ làm thủ tục.","Hỗ trợ"],["希望我们合作愉快。","Xī wàng wǒ men hé zuò yú kuài.","Mong hợp tác vui vẻ.","Kết thúc"],["有什么问题可以随时问我。","Yǒu shén me wèn tí kě yǐ suí shí wèn wǒ.","Có vấn đề gì cứ hỏi tôi.","Mở"],["谢谢您的介绍！","Xiè xie nín de jiè shào!","Cảm ơn anh đã giới thiệu!","Đáp"]],
+hoiThoai:[{title:"Bài thuyết trình mẫu: Giới thiệu KKT Vũng Áng",lines:[["Kính thưa quý vị,","尊敬的各位，","Zūn jìng de gè wèi,",""],["Chào mừng đến KKT Vũng Áng khảo sát!","欢迎来到 KKT Vũng Áng 考察！","Huān yíng lái dào KKT Vũng Áng kǎo chá!",""],["1. Vị trí","Vũng Áng 位于越南中部，位置很好。附近有深水港、高速公路和国际机场，交通非常方便。","Vũng Áng wèi yú Yuè nán zhōng bù, wèi zhì hěn hǎo. Fù jìn yǒu shēn shuǐ gǎng, gāo sù gōng lù hé guó jì jī chǎng, jiāo tōng fēi cháng fāng biàn.",""],["2. Chính sách","政府有税收和土地优惠政策。企业所得税可以减免，土地租金也很合理。","Zhèng fǔ yǒu shuì shōu hé tǔ dì yōu huì zhèng cè. Qǐ yè suǒ dé shuì kě yǐ jiǎn miǎn, tǔ dì zū jīn yě hěn hé lǐ.",""],["3. Nguồn lực và hạ tầng","这里劳动力充足，成本合理。水、电、道路等配套完善，投资环境很好。","Zhè lǐ láo dòng lì chōng zú, chéng běn hé lǐ. Shuǐ, diàn, dào lù děng pèi tào wán shàn, tóu zī huán jìng hěn hǎo.",""],["4. Tiềm năng phát triển","Vũng Áng 是越南重点经济区，发展潜力很大。现在已经有很多外资企业入驻，包括电子、制造、物流等行业。","Vũng Áng shì Yuè nán zhòng diǎn jīng jì qū, fā zhǎn qián lì hěn dà. Xiàn zài yǐ jīng yǒu hěn duō wài zī qǐ yè rù zhù, bāo kuò diàn zǐ, zhì zào, wù liú děng háng yè.",""],["5. Hỗ trợ của chúng tôi","我们可以协助办理投资许可证、税务登记、银行开户等手续。欢迎您来投资，希望我们合作愉快！","Wǒ men kě yǐ xié zhù bàn lǐ tóu zī xǔ kě zhèng, shuì wù dēng jì, yín háng kāi hù děng shǒu xù. Huān yíng nín lái tóu zī, xī wàng wǒ men hé zuò yú kuài!",""],["Cảm ơn mọi người!","谢谢大家！","Xiè xie dà jiā!",""]]}],
+baiTap:["Thuyết trình 3 phút: Giáo viên bấm giờ, bạn thuyết trình giới thiệu KKT Vũng Áng không nhìn giấy.","Hỏi – đáp: Giáo viên đặt 5 câu hỏi về KKT, bạn trả lời tự tin.","Tổng ôn: Giáo viên đưa 10 câu hỏi ngẫu nhiên từ 6 chương, bạn trả lời."],
+baiVeNha:["Hoàn thiện bài thuyết trình 3–5 phút (viết ra giấy + tập nói).","Ôn lại toàn bộ 6 chương, chuẩn bị kiểm tra cuối khóa.","Tự đánh giá: Tôi thuyết trình được bao nhiêu phút? ___"]
+};
+
+/* ============ STATE & STORAGE ============ */
+const STORAGE_KEY = 'zh_thuc_chien_thang_v3';
+let state = loadState();
+function loadState(){try{const s=JSON.parse(localStorage.getItem(STORAGE_KEY))||{};return{learned:s.learned||{},quizCorrect:s.quizCorrect||0,streak:s.streak||0,lastVisit:s.lastVisit||null,theme:s.theme||'light',sessions:s.sessions||0,dailyLearned:s.dailyLearned||{}}}catch{return{learned:{},quizCorrect:0,streak:0,lastVisit:null,theme:'light',sessions:0,dailyLearned:{}}}}
+function saveState(){localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}
+function keyOf(it){return it.h+'|'+it.p}
+function todayStr(){return new Date().toISOString().slice(0,10)}
+(function(){const today=new Date().toDateString();if(state.lastVisit!==today){const y=new Date(Date.now()-86400000).toDateString();state.streak=(state.lastVisit===y)?state.streak+1:1;state.lastVisit=today;saveState()}})();
+
+/* ============ UI HELPERS ============ */
+const $=id=>document.getElementById(id);
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._tm);t._tm=setTimeout(()=>t.classList.remove('show'),1800)}
+function goView(name){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));$('view-'+name).classList.add('active');const nb=document.querySelector(`nav button[data-view="${name}"]`);if(nb)nb.classList.add('active');if(name==='progress')renderProgress();window.scrollTo({top:0,behavior:'smooth'})}
+let voices=[];function loadVoices(){voices=speechSynthesis.getVoices()}speechSynthesis.onvoiceschanged=loadVoices;loadVoices();
+function speak(text){if(!('speechSynthesis' in window)){toast('Trình duyệt không hỗ trợ phát âm');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='zh-CN';u.rate=.85;const zh=voices.find(v=>v.lang&&v.lang.toLowerCase().startsWith('zh'));if(zh)u.voice=zh;speechSynthesis.speak(u)}
+
+/* ============ GIÁO TRÌNH ============ */
+function gtBuildMenu(){
+  const menu=$('gtMenu');if(!menu)return;menu.innerHTML='';
+  for(let c=1;c<=6;c++){
+    const group=document.createElement('div');group.className='gt-chapter-group';
+    const title=document.createElement('div');title.className='gt-chapter-title';title.textContent='Chương '+c;
+    const list=document.createElement('div');list.className='gt-bai-list';
+    for(let b=1;b<=4;b++){
+      const key=c+'-'+b;if(!GT_DATA[key])continue;
+      const item=document.createElement('div');item.className='gt-bai-item';
+      item.textContent='Bài '+(c*4-4+b)+': '+GT_DATA[key].title.replace(/^Bài \d+:\s*/,'');
+      item.onclick=()=>gtLoadBai(c,b);
+      list.appendChild(item);
+    }
+    title.onclick=()=>list.classList.toggle('open');
+    group.appendChild(title);group.appendChild(list);menu.appendChild(group);
+  }
+}
+function gtLoadBai(c,b){
+  const key=c+'-'+b;const data=GT_DATA[key];if(!data)return;
+  document.querySelectorAll('.gt-bai-item').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.gt-chapter-group').forEach((g,i)=>{if(i===c-1)g.querySelector('.gt-bai-list').classList.add('open')});
+  document.querySelectorAll('.gt-bai-item').forEach(el=>{if(el.textContent.includes(data.title.replace(/^Bài \d+:\s*/,'')))el.classList.add('active')});
+  let html='<div class="gt-toolbar">';
+  html+='<button class="btn small" onclick="gtHocNgay('+c+','+b+')">🃏 Học ngay bài này</button>';
+  html+='<button class="btn small secondary" onclick="gtSpeakAll()">🔊 Đọc toàn bộ</button>';
+  html+='<button class="btn small accent" onclick="gtExportWord()">📄 Tải Word</button>';
+  html+='</div>';
+  html+='<h2>'+data.title+'</h2>';
+  html+='<div class="gt-muc-tieu">🎯 <b>Mục tiêu:</b> '+data.mucTieu+'</div>';
+  html+='<h3>📝 Từ vựng trọng tâm</h3><table><tr><th style="width:20%">Chữ Hán</th><th style="width:25%">Pinyin</th><th>Nghĩa</th></tr>';
+  data.tuVung.forEach(t=>{html+='<tr><td class="gt-hanzi">'+t[0]+'<button class="gt-speak-inline" onclick="speak(\''+t[0]+'\')">🔊</button></td><td class="gt-pinyin">'+t[1]+'</td><td>'+t[2]+'</td></tr>'});
+  html+='</table>';
+  html+='<h3>🗣️ Mẫu câu thực chiến</h3><table><tr><th style="width:5%">STT</th><th style="width:30%">Chữ Hán</th><th style="width:20%">Pinyin</th><th style="width:25%">Nghĩa</th><th>Tình huống</th></tr>';
+  data.mauCau.forEach((t,i)=>{html+='<tr><td>'+(i+1)+'</td><td class="gt-hanzi">'+t[0]+'<button class="gt-speak-inline" onclick="speak(\''+t[0]+'\')">🔊</button></td><td class="gt-pinyin">'+t[1]+'</td><td>'+t[2]+'</td><td style="font-size:.78rem;color:var(--sub)">'+t[3]+'</td></tr>'});
+  html+='</table>';
+  html+='<h3>💬 Hội thoại mẫu</h3>';
+  data.hoiThoai.forEach(h=>{
+    html+='<h4>'+h.title+'</h4><div class="gt-dialogue">';
+    h.lines.forEach(l=>{
+      html+='<p><span class="speaker">'+l[0]+':</span> <span class="gt-hanzi">'+l[1]+'</span> <button class="gt-speak-inline" onclick="speak(\''+l[1].replace(/'/g,"\\'")+'\')">🔊</button></p>';
+      html+='<p class="py">'+l[2]+'</p><p class="vi">'+l[3]+'</p>';
+    });
+    html+='</div>';
+  });
+  html+='<h3>🎯 Bài tập phản xạ</h3><div class="gt-baitap"><ol>';
+  data.baiTap.forEach(t=>{html+='<li>'+t+'</li>'});
+  html+='</ol><h4>📝 Bài tập về nhà</h4><ul>';
+  data.baiVeNha.forEach(t=>{html+='<li>'+t+'</li>'});
+  html+='</ul></div>';
+  $('gtContent').innerHTML=html;
+  $('gtContent').scrollTop=0;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function gtHocNgay(c,b){
+  goView('flashcard');
+  const chSel=$('fcChapter');
+  if(chSel){chSel.value=c;fcLoad()}
+  toast('Đã chuyển đến Flashcard Chương '+c);
+}
+function gtSpeakAll(){
+  const text=Array.from(document.querySelectorAll('#gtContent .gt-hanzi')).map(e=>e.textContent.replace('🔊','')).join('。');
+  if(text)speak(text);
+}
+function gtExportWord(){
+  if(typeof HTMLToDOCX==='undefined'){toast('Đang tải thư viện...');const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@turbodocx/html-to-docx@1.21.0/dist/html-to-docx.browser.js';s.onload=()=>gtExportWord();document.head.appendChild(s);return}
+  const content=$('gtContent').innerHTML;
+  const html='<html><head><meta charset="utf-8"><style>body{font-family:"Times New Roman",serif;font-size:12pt}table{width:100%;border-collapse:collapse}th,td{border:1px solid #999;padding:5px}h2{color:#1a5490}h3{color:#2c5282}.gt-hanzi{font-family:"Microsoft YaHei",sans-serif;font-weight:bold}.gt-pinyin{color:#2c5282;font-style:italic}</style></head><body>'+content+'</body></html>';
+  HTMLToDOCX(html,null,{title:'Giáo trình tiếng Trung'}).then(blob=>{
+    const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='giaotrinh_bai.docx';a.click();URL.revokeObjectURL(url);toast('Đã tải file Word 📄')
+  }).catch(()=>toast('Lỗi xuất file'));
+}
+
+/* ============ CHAPTER SELECTS ============ */
+function fillChapterSelect(sel){const chapters=[...new Set(DATA.map(d=>d.c))].sort((a,b)=>a-b);sel.innerHTML='<option value="all">Tất cả các chương</option>';chapters.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=`Chương ${c} (${DATA.filter(d=>d.c===c).length} mục)`;sel.appendChild(o)})}
+['chapterSelect','fcChapter','quizChapter','listenChapter','writeChapter','pyChapter'].forEach(id=>{const el=$(id);if(el)fillChapterSelect(el)});
+function filterData(v){return v==='all'?DATA:DATA.filter(d=>d.c===parseInt(v))}
+
+/* ============ FLASHCARD ============ */
+let fcList=[],fcIdx=0,fcFlipped=false;
+function fcLoad(){fcList=filterData($('fcChapter').value);fcIdx=0;fcFlipped=false;if(!fcList.length){$('fcHanzi').textContent='—';$('fcPinyin').textContent='';$('fcNghia').textContent='';$('fcViDu').textContent='';$('fcCounter').textContent='0 / 0';return}fcRender()}
+function fcRender(){const card=$('flashcard');card.classList.toggle('flipped',fcFlipped);const it=fcList[fcIdx];$('fcHanzi').textContent=it.h;$('fcPinyin').textContent=it.p;$('fcNghia').textContent=it.n;$('fcViDu').textContent=it.v?'📖 '+it.v:'';const learned=!!state.learned[keyOf(it)];$('fcLearned').textContent=learned?'✅ Đã thuộc (bỏ)':'✅ Đã thuộc';$('fcLearned').className=learned?'btn secondary':'btn accent';$('fcCounter').textContent=`${fcIdx+1} / ${fcList.length} · Chương ${it.c} · Bài ${it.b}`}
+$('flashcard').addEventListener('click',()=>{fcFlipped=!fcFlipped;fcRender()});
+$('fcPrev').addEventListener('click',e=>{e.stopPropagation();if(fcIdx>0){fcIdx--;fcFlipped=false;fcRender()}});
+$('fcNext').addEventListener('click',e=>{e.stopPropagation();if(fcIdx<fcList.length-1){fcIdx++;fcFlipped=false;fcRender()}});
+$('fcLearned').addEventListener('click',e=>{e.stopPropagation();const it=fcList[fcIdx],k=keyOf(it);if(state.learned[k]){delete state.learned[k]}else{state.learned[k]=true;const t=todayStr();state.dailyLearned[t]=(state.dailyLearned[t]||0)+1;state.sessions++}saveState();fcRender();updateHomeStats();toast(state.learned[k]?'Đã đánh dấu thuộc ✅':'Đã bỏ đánh dấu')});
+$('fcSpeakFront').addEventListener('click',e=>{e.stopPropagation();speak(fcList[fcIdx].h)});
+$('fcSpeakBack').addEventListener('click',e=>{e.stopPropagation();speak(fcList[fcIdx].h)});
+$('fcChapter').addEventListener('change',fcLoad);
+fcLoad();
+
+/* ============ QUIZ ============ */
+let quizList=[],quizIdx=0,quizAnswered=false,quizSessCorrect=0,quizSessTotal=0;
+function quizStart(){quizList=filterData($('quizChapter').value).slice().sort(()=>Math.random()-.5);quizIdx=0;quizAnswered=false;quizSessCorrect=0;quizSessTotal=0;$('quizNext').style.display='none';quizRender()}
+function quizRender(){if(quizIdx>=quizList.length){$('quizQuestion').textContent='🎉 Hoàn thành!';$('quizPinyin').textContent=`Đúng ${quizSessCorrect}/${quizSessTotal}`;$('quizOptions').innerHTML='';$('quizResult').textContent='';$('quizNext').style.display='none';$('quizStart').textContent='▶ Làm lại';return}quizAnswered=false;const it=quizList[quizIdx];$('quizQuestion').textContent=it.h;$('quizPinyin').textContent=it.p;$('quizResult').textContent='';$('quizResult').className='quiz-result';$('quizNext').style.display='none';$('quizScore').textContent=`Câu ${quizIdx+1}/${quizList.length} · Đúng: ${quizSessCorrect}`;const pool=DATA.filter(d=>d.n!==it.n);const ds=pool.sort(()=>Math.random()-.5).slice(0,3);const opts=[it,...ds].sort(()=>Math.random()-.5);const box=$('quizOptions');box.innerHTML='';opts.forEach(o=>{const b=document.createElement('button');b.className='quiz-option';b.textContent=o.n;b.addEventListener('click',()=>quizAnswer(b,o,it));box.appendChild(b)})}
+function quizAnswer(btn,chosen,correct){if(quizAnswered)return;quizAnswered=true;quizSessTotal++;const all=$('quizOptions').querySelectorAll('button');all.forEach(b=>b.disabled=true);if(chosen.n===correct.n){btn.classList.add('correct');$('quizResult').textContent='✅ Chính xác!';$('quizResult').className='quiz-result ok';quizSessCorrect++;state.quizCorrect++;saveState()}else{btn.classList.add('wrong');all.forEach(b=>{if(b.textContent===correct.n)b.classList.add('correct')});$('quizResult').textContent=`❌ Sai. Đáp án: ${correct.n}`;$('quizResult').className='quiz-result fail'}$('quizScore').textContent=`Câu ${quizIdx+1}/${quizList.length} · Đúng: ${quizSessCorrect}`;$('quizNext').style.display='inline-flex';updateHomeStats()}
+$('quizStart').addEventListener('click',quizStart);
+$('quizNext').addEventListener('click',()=>{quizIdx++;quizRender()});
+$('quizSpeak').addEventListener('click',()=>{if(quizList[quizIdx])speak(quizList[quizIdx].h)});
+
+/* ============ LISTENING ============ */
+let listenList=[],listenIdx=0,listenAnswered=false,listenCorrect=0,listenTotal=0;
+function listenStart(){listenList=filterData($('listenChapter').value).slice().sort(()=>Math.random()-.5);listenIdx=0;listenAnswered=false;listenCorrect=0;listenTotal=0;listenRender()}
+function listenRender(){if(listenIdx>=listenList.length){$('listenOptions').innerHTML='<div class="empty"><div class="big">🎉</div>Hoàn thành! Đúng '+listenCorrect+'/'+listenTotal+'</div>';$('listenNext').style.display='none';return}listenAnswered=false;const it=listenList[listenIdx];$('listenResult').textContent='';$('listenResult').className='quiz-result';$('listenNext').style.display='none';$('listenScore').textContent=`Câu ${listenIdx+1}/${listenList.length} · Đúng: ${listenCorrect}`;const pool=DATA.filter(d=>d.n!==it.n);const ds=pool.sort(()=>Math.random()-.5).slice(0,3);const opts=[it,...ds].sort(()=>Math.random()-.5);const box=$('listenOptions');box.innerHTML='';opts.forEach(o=>{const b=document.createElement('button');b.className='quiz-option';b.textContent=o.n;b.addEventListener('click',()=>listenAnswer(b,o,it));box.appendChild(b)});setTimeout(()=>speak(it.h),300)}
+function listenAnswer(btn,chosen,correct){if(listenAnswered)return;listenAnswered=true;listenTotal++;const all=$('listenOptions').querySelectorAll('button');all.forEach(b=>b.disabled=true);if(chosen.n===correct.n){btn.classList.add('correct');$('listenResult').textContent='✅ Chính xác!';$('listenResult').className='quiz-result ok';listenCorrect++}else{btn.classList.add('wrong');all.forEach(b=>{if(b.textContent===correct.n)b.classList.add('correct')});$('listenResult').textContent=`❌ Sai. Đáp án: ${correct.n} (${correct.h})`;$('listenResult').className='quiz-result fail'}$('listenScore').textContent=`Câu ${listenIdx+1}/${listenList.length} · Đúng: ${listenCorrect}`;$('listenNext').style.display='inline-flex'}
+$('listenPlay').addEventListener('click',()=>{if(listenList[listenIdx])speak(listenList[listenIdx].h)});
+$('listenNext').addEventListener('click',()=>{listenIdx++;listenRender()});
+$('listenRestart').addEventListener('click',listenStart);
+$('listenChapter').addEventListener('change',listenStart);
+listenStart();
+
+/* ============ WRITING ============ */
+let writeList=[],writeIdx=0,writeCorrect=0,writeTotal=0;
+function writeStart(){writeList=filterData($('writeChapter').value).slice().sort(()=>Math.random()-.5);writeIdx=0;writeCorrect=0;writeTotal=0;writeRender()}
+function writeRender(){if(writeIdx>=writeList.length){$('writeWord').textContent='🎉';$('writePinyin').textContent=`Hoàn thành! Đúng ${writeCorrect}/${writeTotal}`;$('writeInput').value='';$('writeInput').className='writing-input';$('writeResult').textContent='';return}const it=writeList[writeIdx];$('writeWord').textContent=it.h;$('writePinyin').textContent=it.p;$('writeInput').value='';$('writeInput').className='writing-input';$('writeResult').textContent='';$('writeResult').className='quiz-result';$('writeScore').textContent=`Câu ${writeIdx+1}/${writeList.length} · Đúng: ${writeCorrect}`;$('writeInput').focus()}
+function writeCheck(){if(writeIdx>=writeList.length)return;const it=writeList[writeIdx];const val=$('writeInput').value.replace(/\s/g,'');const ans=it.h.replace(/\s/g,'');writeTotal++;if(val===ans){$('writeInput').className='writing-input correct';$('writeResult').textContent='✅ Chính xác!';$('writeResult').className='quiz-result ok';writeCorrect++;state.quizCorrect++;saveState()}else{$('writeInput').className='writing-input wrong';$('writeResult').textContent=`❌ Sai. Đáp án: ${it.h}`;$('writeResult').className='quiz-result fail'}$('writeScore').textContent=`Câu ${writeIdx+1}/${writeList.length} · Đúng: ${writeCorrect}`;setTimeout(()=>{writeIdx++;writeRender()},1500)}
+$('writeCheck').addEventListener('click',writeCheck);
+$('writeNext').addEventListener('click',()=>{writeIdx++;writeRender()});
+$('writeSpeak').addEventListener('click',()=>{if(writeList[writeIdx])speak(writeList[writeIdx].h)});
+$('writeInput').addEventListener('keydown',e=>{if(e.key==='Enter')writeCheck()});
+$('writeChapter').addEventListener('change',writeStart);
+writeStart();
+
+/* ============ PINYIN ============ */
+let pyList=[],pyIdx=0,pyCorrect=0,pyTotal=0;
+function normalizePinyin(s){return s.toLowerCase().replace(/[āáǎà]/g,'a').replace(/[ēéěè]/g,'e').replace(/[īíǐì]/g,'i').replace(/[ōóǒò]/g,'o').replace(/[ūúǔù]/g,'u').replace(/[ǖǘǚǜü]/g,'v').replace(/\s/g,'')}
+function pyStart(){pyList=filterData($('pyChapter').value).slice().sort(()=>Math.random()-.5);pyIdx=0;pyCorrect=0;pyTotal=0;pyRender()}
+function pyRender(){if(pyIdx>=pyList.length){$('pyHanzi').textContent='🎉';$('pyNghia').textContent=`Hoàn thành! Đúng ${pyCorrect}/${pyTotal}`;$('pyInput').value='';$('pyInput').className='writing-input';$('pyResult').textContent='';return}const it=pyList[pyIdx];$('pyHanzi').textContent=it.h;$('pyNghia').textContent=it.n;$('pyInput').value='';$('pyInput').className='writing-input';$('pyResult').textContent='';$('pyResult').className='quiz-result';$('pyScore').textContent=`Câu ${pyIdx+1}/${pyList.length} · Đúng: ${pyCorrect}`;$('pyInput').focus()}
+function pyCheck(){if(pyIdx>=pyList.length)return;const it=pyList[pyIdx];const val=normalizePinyin($('pyInput').value);const ans=normalizePinyin(it.p);pyTotal++;if(val===ans){$('pyInput').className='writing-input correct';$('pyResult').textContent='✅ Chính xác!';$('pyResult').className='quiz-result ok';pyCorrect++;state.quizCorrect++;saveState()}else{$('pyInput').className='writing-input wrong';$('pyResult').textContent=`❌ Sai. Đáp án: ${it.p}`;$('pyResult').className='quiz-result fail'}$('pyScore').textContent=`Câu ${pyIdx+1}/${pyList.length} · Đúng: ${pyCorrect}`;setTimeout(()=>{pyIdx++;pyRender()},1500)}
+$('pyCheck').addEventListener('click',pyCheck);
+$('pyNext').addEventListener('click',()=>{pyIdx++;pyRender()});
+$('pySpeak').addEventListener('click',()=>{if(pyList[pyIdx])speak(pyList[pyIdx].h)});
+$('pyInput').addEventListener('keydown',e=>{if(e.key==='Enter')pyCheck()});
+$('pyChapter').addEventListener('change',pyStart);
+pyStart();
+
+/* ============ ROLEPLAY ============ */
+let rpScenarioKey='handover',rpStep=0,rpActive=false;
+function rpLoadScenario(){rpScenarioKey=$('rpScenario').value;const sc=SCENARIOS[rpScenarioKey];$('rpScenarioText').innerHTML=`<b>${sc.name}</b><br>${sc.intro}`;$('rpChat').innerHTML='';$('rpHint').textContent='Nhấn "Bắt đầu" để xem kịch bản';$('rpInput').value='';rpStep=0;rpActive=false}
+function rpStart(){rpLoadScenario();rpActive=true;addBotMessage(SCENARIOS[rpScenarioKey].steps[0]);rpStep=1;$('rpHint').textContent=SCENARIOS[rpScenarioKey].steps[0].hint}
+function addBotMessage(step){const box=$('rpChat');const div=document.createElement('div');div.className='chat-msg bot';div.innerHTML=`<div class="cn">${step.bot}</div><div class="py">${step.py}</div><div class="vi">${step.vi}</div>`;box.appendChild(div);box.scrollTop=box.scrollHeight}
+function addUserMessage(text){const box=$('rpChat');const div=document.createElement('div');div.className='chat-msg user';div.textContent=text;box.appendChild(div);box.scrollTop=box.scrollHeight}
+function rpSend(){if(!rpActive)return;const val=$('rpInput').value.trim();if(!val)return;addUserMessage(val);$('rpInput').value='';const sc=SCENARIOS[rpScenarioKey];if(rpStep<sc.steps.length){const nextStep=sc.steps[rpStep];setTimeout(()=>{addBotMessage(nextStep);$('rpHint').textContent=nextStep.hint;rpStep++},500)}else{setTimeout(()=>{const div=document.createElement('div');div.className='chat-msg bot';div.innerHTML='<div class="vi">✅ Kịch bản hoàn thành! Nhấn "Làm lại" để luyện tiếp.</div>';$('rpChat').appendChild(div);$('rpChat').scrollTop=$('rpChat').scrollHeight;$('rpHint').textContent='Đã hoàn thành kịch bản'},500)}}
+$('rpScenario').addEventListener('change',rpLoadScenario);
+$('rpStart').addEventListener('click',rpStart);
+$('rpSend').addEventListener('click',rpSend);
+$('rpReset').addEventListener('click',()=>{rpLoadScenario();$('rpChat').innerHTML=''});
+$('rpSpeakBtn').addEventListener('click',()=>{const sc=SCENARIOS[rpScenarioKey];if(rpStep>0&&sc.steps[rpStep-1])speak(sc.steps[rpStep-1].bot)});
+$('rpInput').addEventListener('keydown',e=>{if(e.key==='Enter')rpSend()});
+rpLoadScenario();
+
+/* ============ SEARCH ============ */
+function searchRender(){const q=$('searchInput').value.trim().toLowerCase();const box=$('searchResults');if(!q){box.innerHTML='<div class="empty">Gõ để tìm kiếm...</div>';return}const results=DATA.filter(it=>it.h.includes(q)||it.p.toLowerCase().includes(q)||it.n.toLowerCase().includes(q)).slice(0,50);if(!results.length){box.innerHTML='<div class="empty">Không tìm thấy.</div>';return}box.innerHTML='';results.forEach(it=>{const d=document.createElement('div');d.className='result-item';d.innerHTML=`<div class="cn">${it.h}</div><div class="py">${it.p}</div><div class="vi">${it.n}</div>${it.v?`<div class="meta">📖 ${it.v}</div>`:''}<div class="meta">Chương ${it.c} · Bài ${it.b}</div>`;d.style.cursor='pointer';d.addEventListener('click',()=>speak(it.h));box.appendChild(d)})}
+$('searchInput').addEventListener('input',searchRender);
+searchRender();
+
+/* ============ HOME STATS ============ */
+function updateHomeStats(){$('statTotal').textContent=DATA.length;$('statLearned').textContent=Object.keys(state.learned).length;$('statStreak').textContent=state.streak;$('statQuiz').textContent=state.quizCorrect}
+updateHomeStats();
+
+/* ============ PROGRESS ============ */
+function renderProgress(){const chapters=[...new Set(DATA.map(d=>d.c))].sort((a,b)=>a-b);const box=$('progressList');box.innerHTML='';chapters.forEach(c=>{const items=DATA.filter(d=>d.c===c);const learned=items.filter(it=>state.learned[keyOf(it)]).length;const pct=Math.round(learned/items.length*100);const row=document.createElement('div');row.className='chapter-progress';row.innerHTML=`<div class="name">Chương ${c}</div><div class="bar-wrap"><div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div></div><div class="pct">${pct}%</div>`;box.appendChild(row)});const chart=$('weekChart');chart.innerHTML='';const today=new Date();for(let i=6;i>=0;i--){const d=new Date(today);d.setDate(today.getDate()-i);const key=d.toISOString().slice(0,10);const val=state.dailyLearned[key]||0;const max=Math.max(1,...Object.values(state.dailyLearned));const h=Math.max(4,val/max*100);const bar=document.createElement('div');bar.className='week-bar';bar.style.height=h+'px';bar.innerHTML=`<div class="val">${val}</div><div class="lbl">${d.getDate()}/${d.getMonth()+1}</div>`;chart.appendChild(bar)}$('pLearned').textContent=Object.keys(state.learned).length;$('pQuiz').textContent=state.quizCorrect;$('pStreak').textContent=state.streak;$('pSessions').textContent=state.sessions}
+
+/* ============ THEME, EXPORT/IMPORT, RESET ============ */
+function applyTheme(){document.documentElement.setAttribute('data-theme',state.theme);$('themeBtn').textContent=state.theme==='dark'?'☀️':'🌙'}
+$('themeBtn').addEventListener('click',()=>{state.theme=state.theme==='dark'?'light':'dark';saveState();applyTheme()});
+applyTheme();
+function exportData(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`zh_backup_${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(url);toast('Đã xuất dữ liệu 💾')}
+function importData(file){const reader=new FileReader();reader.onload=e=>{try{const data=JSON.parse(e.target.result);if(confirm('Nhập dữ liệu sẽ ghi đè tiến độ hiện tại. Tiếp tục?')){state={...state,...data};saveState();updateHomeStats();renderProgress();applyTheme();toast('Đã nhập dữ liệu 📂')}}catch{toast('File không hợp lệ')}};reader.readAsText(file)}
+$('exportBtn').addEventListener('click',exportData);
+$('expBtn2').addEventListener('click',exportData);
+$('importBtn').addEventListener('click',()=>$('importFile').click());
+$('impBtn2').addEventListener('click',()=>$('importFile').click());
+$('importFile').addEventListener('change',e=>{if(e.target.files[0])importData(e.target.files[0])});
+function resetAll(){if(!confirm('Xóa toàn bộ tiến độ học? Không thể hoàn tác.'))return;state={learned:{},quizCorrect:0,streak:1,lastVisit:new Date().toDateString(),theme:state.theme,sessions:0,dailyLearned:{}};saveState();updateHomeStats();renderProgress();toast('Đã xóa tiến độ')}
+$('resetBtn').addEventListener('click',resetAll);
+$('progressReset').addEventListener('click',resetAll);
+
+/* ============ NAV & INIT ============ */
+document.querySelectorAll('nav button').forEach(b=>{b.addEventListener('click',()=>goView(b.dataset.view))});
+gtBuildMenu();
+console.log('✅ Đã tải',DATA.length,'mục từ vựng và',Object.keys(GT_DATA).length,'bài giáo trình.');
+</script>
+</body>
+</html>
